@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knight-mare Survival | Weida Chen</title>
+<meta name="description" content="Knight-mare Survival: a Unity/C# auto-attack survival game. Weighted wave spawning, prefab-keyed object pools, ScriptableObject weapons and upgrades.">
+<meta property="og:title" content="Knight-mare Survival | Weida Chen">
+<meta property="og:image" content="https://weida758.github.io/images/knightmare-cover.jpg">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f6f5e'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EWC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js" defer></script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">Weida Chen</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#education">Education</a></li>
+      <li><a href="../Weida_Chen_Resume.pdf">Resume</a></li>
+      <li><a class="nav-icon" href="https://github.com/Weida758" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a></li>
+      <li><a class="nav-icon" href="https://www.linkedin.com/in/weida-chen-800457347/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container">
+  <a class="crumb" href="../index.html#projects">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+    All projects
+  </a>
+
+  <header class="p-header">
+    <div class="chips">
+      <span class="chip">School project</span>
+      <span class="chip">Vertical slice</span>
+      <span class="chip">2026</span>
+    </div>
+    <h1>Knight-mare Survival</h1>
+    <p class="p-summary">A top-down survival game in the auto-attack style. You move with WASD, your weapons fire on their own, and waves of enemies keep growing until you fall. Enemies drop XP, and each level-up lets you pick a new weapon or upgrade. My work centered on the systems that keep hundreds of enemies on screen and the run feeling fresh.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://weida345.itch.io/knightmare-survival">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>
+        Play in browser
+      </a>
+      <a class="btn" href="https://github.com/Weida758/GDIM33_VerticalSlice/tree/main/Knight-mare%20Survival/Assets/Scripts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>
+        Source code
+      </a>
+    </div>
+  </header>
+
+  <!-- A gameplay GIF/video showing a full wave would sell this project much better than the title art:
+       <video src="../images/knightmare.webm" autoplay muted loop playsinline></video> -->
+  <div class="p-hero contain">
+    <img class="pixel" src="../images/knightmare-cover.jpg" alt="Knight-mare Survival title art with the knight player character">
+  </div>
+
+  <div class="p-layout">
+    <div class="p-main">
+
+      <section>
+        <h2>Systems I built</h2>
+        <div class="system-list">
+          <div class="system">
+            <div>
+              <h3>Weighted wave spawner</h3>
+              <p>Waves spawn on a timer that shortens as the run goes on, and wave size grows at fixed intervals up to a cap. Enemies appear on a ring just past the camera's diagonal, so they never pop in on screen. New enemy types unlock at set times and their spawn weights ramp in gradually instead of all at once. A boss arrives every minute with health, damage and speed multipliers. A hard cap on active enemies keeps performance stable.</p>
+              <div class="chips"><span class="chip">Weighted Random</span><span class="chip">Difficulty Scaling</span><span class="chip">Spawn Rings</span></div>
+            </div>
+          </div>
+          <div class="system">
+            <div>
+              <h3>Prefab-keyed object pools</h3>
+              <p>Enemies, XP gems and VFX are recycled instead of instantiated and destroyed. Each prefab gets its own queue, prewarmed at load. A reverse map from instance to prefab lets <code>Release()</code> return any object to the right queue without the caller tracking its type. If a queue runs dry, the pool grows on demand.</p>
+              <div class="chips"><span class="chip">Object Pooling</span><span class="chip">Dictionary + Queue</span><span class="chip">GC-friendly</span></div>
+            </div>
+          </div>
+          <div class="system">
+            <div>
+              <h3>Weapon &amp; upgrade pipeline</h3>
+              <p>Weapon stats live in <code>ScriptableObject</code> assets, so designers can tune them without touching code. There are three weapon behaviors: projectile, bouncing projectile and a damage aura. Each has levels, and global damage bonuses apply across all of them. Level-ups draw from an upgrade pool of new-weapon, weapon-level and player-stat options.</p>
+              <div class="chips"><span class="chip">ScriptableObjects</span><span class="chip">Data-Driven Design</span></div>
+            </div>
+          </div>
+          <div class="system">
+            <div>
+              <h3>Event-driven progression &amp; UI</h3>
+              <p>XP, level-up and death events are wired to the UI through events. If you gain several levels at once, the extra level-ups wait in a queue. Gameplay pauses while you choose, then resumes and shows the next pending choice.</p>
+              <div class="chips"><span class="chip">Events</span><span class="chip">Queues</span><span class="chip">Game State</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Game loop</h2>
+        <div class="flow" data-flow>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="ks-step-1"><b>Spawner</b><small>Weighted pick, scaled stats</small><span class="flow-hint">View code</span></button>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="ks-step-2"><b>Pool.Get()</b><small>Reuse an inactive enemy</small><span class="flow-hint">View code</span></button>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="ks-step-3"><b>Enemy dies</b><small>Drops pooled XP gems</small><span class="flow-hint">View code</span></button>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="ks-step-4"><b>Level-up queue</b><small>Pause and offer upgrades</small><span class="flow-hint">View code</span></button>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="ks-step-5"><b>Weapon data</b><small>Stronger build, harder waves</small><span class="flow-hint">View code</span></button>
+</div>
+<p class="flow-caption">Select a step to see the code behind it.</p>
+<div class="flow-panels">
+<div class="flow-panel" id="ks-step-1">
+<h3>Spawner</h3>
+<p>Each spawn rolls against the combined weight of every unlocked enemy type. A newly unlocked type starts at weight 0 and ramps up to its maximum, so new enemies phase in instead of flooding the wave.</p>
+<div class="flow-file"><span>EnemySpawner.cs</span><a class="link" href="https://github.com/Weida758/GDIM33_VerticalSlice/blob/main/Knight-mare%20Survival/Assets/Scripts/Enemy/EnemySpawner.cs#L132-L199">Lines 132&ndash;199 on GitHub &rarr;</a></div>
+<pre class="code"><span class="t">GameObject</span> PickEnemyPrefab(<span class="k">bool</span> lateUnlocked)
+{
+    <span class="k">float</span> earlyWeight = earlyEnemyPrefab != <span class="k">null</span> ? 1f : 0f;
+    <span class="k">float</span> lateWeight = lateUnlocked &amp;&amp; lateEnemyPrefab != <span class="k">null</span>
+        ? GetRampedWeight(lateEnemyUnlockTime, lateEnemyMaxWeight)
+        : 0f;
+    <span class="k">float</span> strongWeight = strongEnemyPrefab != <span class="k">null</span> &amp;&amp; elapsed &gt;= strongEnemyUnlockTime
+        ? GetRampedWeight(strongEnemyUnlockTime, strongEnemyMaxWeight)
+        : 0f;
+    <span class="k">float</span> extraWeight = GetExtraEnemyTotalWeight();
+    <span class="k">float</span> totalWeight = earlyWeight + lateWeight + strongWeight + extraWeight;
+
+    <span class="k">if</span> (totalWeight &lt;= 0f) <span class="k">return</span> earlyEnemyPrefab;
+
+    <span class="k">float</span> roll = <span class="t">Random</span>.Range(0f, totalWeight);
+
+    <span class="k">if</span> (roll &lt; earlyWeight) <span class="k">return</span> earlyEnemyPrefab;
+    roll -= earlyWeight;
+
+    <span class="k">if</span> (roll &lt; lateWeight) <span class="k">return</span> lateEnemyPrefab;
+    roll -= lateWeight;
+
+    <span class="k">if</span> (roll &lt; strongWeight) <span class="k">return</span> strongEnemyPrefab;
+    roll -= strongWeight;
+
+    <span class="t">GameObject</span> extraPrefab = PickExtraEnemyPrefab(roll);
+    <span class="k">return</span> extraPrefab != <span class="k">null</span> ? extraPrefab : earlyEnemyPrefab;
+}
+
+<span class="c">// ...</span>
+
+<span class="k">float</span> GetRampedWeight(<span class="k">float</span> unlockTime, <span class="k">float</span> maxWeight)
+{
+    <span class="k">if</span> (enemyWeightRampDuration &lt;= 0f) <span class="k">return</span> maxWeight;
+
+    <span class="k">float</span> ramp = <span class="t">Mathf</span>.Clamp01((elapsed - unlockTime) / enemyWeightRampDuration);
+    <span class="k">return</span> maxWeight * ramp;
+}</pre>
+</div>
+<div class="flow-panel" id="ks-step-2">
+<h3>Pool.Get()</h3>
+<p>At load, each configured prefab gets a queue of inactive instances. <code>Release()</code> uses a reverse map from instance to prefab, so any object goes back to the right queue.</p>
+<div class="flow-file"><span>EnemyPool.cs</span><a class="link" href="https://github.com/Weida758/GDIM33_VerticalSlice/blob/main/Knight-mare%20Survival/Assets/Scripts/Enemy/EnemyPool.cs#L20-L73">Lines 20&ndash;73 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">void</span> Awake()
+{
+    <span class="k">if</span> (Instance != <span class="k">null</span> &amp;&amp; Instance != <span class="k">this</span>) { Destroy(gameObject); <span class="k">return</span>; }
+    Instance = <span class="k">this</span>;
+
+    poolMap = <span class="k">new</span> <span class="t">Dictionary</span>&lt;<span class="t">GameObject</span>, <span class="t">Queue</span>&lt;<span class="t">GameObject</span>&gt;&gt;(pools.Length);
+    instanceToPrefab = <span class="k">new</span> <span class="t">Dictionary</span>&lt;<span class="t">GameObject</span>, <span class="t">GameObject</span>&gt;(256);
+
+    <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; pools.Length; i++)
+    {
+        <span class="k">var</span> queue = <span class="k">new</span> <span class="t">Queue</span>&lt;<span class="t">GameObject</span>&gt;(pools[i].initialSize);
+        <span class="k">for</span> (<span class="k">int</span> j = 0; j &lt; pools[i].initialSize; j++)
+        {
+            <span class="k">var</span> obj = Instantiate(pools[i].prefab, transform);
+            obj.SetActive(<span class="k">false</span>);
+            queue.Enqueue(obj);
+            instanceToPrefab[obj] = pools[i].prefab;
+        }
+        poolMap[pools[i].prefab] = queue;
+    }
+}
+
+<span class="c">// ...</span>
+
+<span class="k">public</span> <span class="k">void</span> Release(<span class="t">GameObject</span> obj)
+{
+    <span class="k">if</span> (!obj.activeSelf) <span class="k">return</span>;
+    obj.SetActive(<span class="k">false</span>);
+
+    <span class="k">if</span> (instanceToPrefab.TryGetValue(obj, <span class="k">out</span> <span class="k">var</span> prefab))
+        poolMap[prefab].Enqueue(obj);
+}</pre>
+</div>
+<div class="flow-panel" id="ks-step-3">
+<h3>Enemy dies</h3>
+<p>The XP drop component listens to the enemy&rsquo;s <code>OnDied</code> event and pulls gems from their own pool, scattered randomly around the death position.</p>
+<div class="flow-file"><span>EnemyXPDrop.cs</span><a class="link" href="https://github.com/Weida758/GDIM33_VerticalSlice/blob/main/Knight-mare%20Survival/Assets/Scripts/Enemy/EnemyXPDrop.cs#L14-L48">Lines 14&ndash;48 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">private</span> <span class="k">void</span> Awake()
+{
+    health = GetComponent&lt;<span class="t">EnemyHealth</span>&gt;();
+    health.OnDied += HandleDied;
+}
+
+<span class="k">private</span> <span class="k">void</span> OnDestroy()
+{
+    <span class="k">if</span> (health != <span class="k">null</span>)
+    {
+        health.OnDied -= HandleDied;
+    }
+}
+
+<span class="k">private</span> <span class="k">void</span> HandleDied(<span class="t">Vector3</span> deathPosition)
+{
+    <span class="k">if</span> (gemPrefab == <span class="k">null</span>) <span class="k">return</span>;
+    <span class="k">if</span> (<span class="t">XPGemPool</span>.Instance == <span class="k">null</span>) <span class="k">return</span>;
+
+    <span class="k">if</span> (dropChance &lt; 1f &amp;&amp; <span class="t">Random</span>.value &gt; dropChance) <span class="k">return</span>;
+
+    <span class="t">Vector3</span> spawnPosition = deathPosition + spawnOffset;
+
+    <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; dropCount; i++)
+    {
+        <span class="t">XPGemPool</span>.Instance.Get(gemPrefab, spawnPosition + GetDropOffset());
+    }
+}
+
+<span class="k">private</span> <span class="t">Vector3</span> GetDropOffset()
+{
+    <span class="k">if</span> (dropSpreadRadius &lt;= 0f) <span class="k">return</span> <span class="t">Vector3</span>.zero;
+
+    <span class="k">float</span> angle = <span class="t">Random</span>.Range(0f, <span class="t">Mathf</span>.PI * 2f);
+    <span class="k">float</span> radius = <span class="t">Random</span>.Range(0f, dropSpreadRadius);</pre>
+</div>
+<div class="flow-panel" id="ks-step-4">
+<h3>Level-up queue</h3>
+<p><code>AddXP</code> can cross several level thresholds at once and fires <code>OnLeveledUp</code> for each. The level-up UI queues them and shows one offer at a time. Opening the panel sets <code>Time.timeScale</code> to 0, and picking an option shows the next pending offer.</p>
+<div class="flow-file"><span>PlayerXP.cs</span><a class="link" href="https://github.com/Weida758/GDIM33_VerticalSlice/blob/main/Knight-mare%20Survival/Assets/Scripts/Player/PlayerXP.cs#L52-L67">Lines 52&ndash;67 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">public</span> <span class="k">void</span> AddXP(<span class="k">int</span> amount)
+{
+    <span class="k">if</span> (amount &lt;= 0) <span class="k">return</span>;
+
+    CurrentXP += amount;
+
+    <span class="k">while</span> (CurrentXP &gt;= XPToNext)
+    {
+        CurrentXP -= XPToNext;
+        Level++;
+        XPToNext = ComputeXPToNext(Level);
+        OnLeveledUp?.Invoke(Level);
+    }
+
+    OnXPChanged?.Invoke(CurrentXP, XPToNext);
+}</pre>
+<div class="flow-file"><span>LevelUpUI.cs</span><a class="link" href="https://github.com/Weida758/GDIM33_VerticalSlice/blob/main/Knight-mare%20Survival/Assets/Scripts/UI/LevelUpUI.cs#L55-L124">Lines 55&ndash;124 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">private</span> <span class="k">void</span> HandleLeveledUp(<span class="k">int</span> newLevel)
+{
+    pendingLevelUps.Enqueue(newLevel);
+
+    <span class="k">if</span> (!isPanelOpen)
+    {
+        ShowNextOffer();
+    }
+}
+
+<span class="k">private</span> <span class="k">void</span> ShowNextOffer()
+{
+    <span class="k">while</span> (pendingLevelUps.Count &gt; 0)
+    {
+        pendingLevelUps.Dequeue();
+        <span class="t">List</span>&lt;<span class="t">UpgradeOption</span>&gt; offers = pool.BuildOffers(weaponManager, offerCount);
+
+        <span class="k">if</span> (offers.Count &gt; 0)
+        {
+            OpenPanel(offers);
+            <span class="k">return</span>;
+        }
+    }
+
+    ClosePanel();
+}
+
+<span class="c">// ...</span>
+
+<span class="k">private</span> <span class="k">void</span> HandleOptionSelected(<span class="t">UpgradeOption</span> option)
+{
+    option.Apply(weaponManager);
+    ShowNextOffer();
+}</pre>
+</div>
+<div class="flow-panel" id="ks-step-5">
+<h3>Weapon data</h3>
+<p>Each weapon is a ScriptableObject asset holding an array of per-level stats, so new weapons and balance changes are made in the editor without touching code.</p>
+<div class="flow-file"><span>WeaponDataSO.cs</span><a class="link" href="https://github.com/Weida758/GDIM33_VerticalSlice/blob/main/Knight-mare%20Survival/Assets/Scripts/Weapons/WeaponDataSO.cs#L3-L33">Lines 3&ndash;33 on GitHub &rarr;</a></div>
+<pre class="code">[System.Serializable]
+<span class="k">public</span> <span class="k">struct</span> <span class="t">WeaponLevel</span>
+{
+    <span class="k">public</span> <span class="k">float</span> damage;
+    <span class="k">public</span> <span class="k">float</span> cooldown;
+    <span class="k">public</span> <span class="k">float</span> area;
+    <span class="k">public</span> <span class="k">float</span> speed;
+    <span class="k">public</span> <span class="k">int</span> count;
+    <span class="k">public</span> <span class="k">float</span> duration;
+    <span class="k">public</span> <span class="k">int</span> pierce;
+    [TextArea] <span class="k">public</span> <span class="k">string</span> upgradeDescription;
+}
+
+[CreateAssetMenu(fileName = <span class="s">"WeaponData"</span>, menuName = <span class="s">"Scriptable Objects/Weapon Data"</span>)]
+<span class="k">public</span> <span class="k">class</span> <span class="t">WeaponDataSO</span> : <span class="t">ScriptableObject</span>
+{
+    <span class="k">public</span> <span class="k">string</span> weaponName;
+    [TextArea] <span class="k">public</span> <span class="k">string</span> description;
+    <span class="k">public</span> <span class="t">Sprite</span> icon;
+    <span class="k">public</span> <span class="t">GameObject</span> weaponPrefab;
+    <span class="k">public</span> <span class="t">WeaponLevel</span>[] levels;
+
+    <span class="k">public</span> <span class="k">int</span> MaxLevel
+    {
+        <span class="k">get</span>
+        {
+            <span class="k">if</span> (levels == <span class="k">null</span>) <span class="k">return</span> 0;
+            <span class="k">return</span> levels.Length;
+        }
+    }
+}</pre>
+</div>
+</div>
+      </section>
+
+      <section>
+        <h2>Code excerpt</h2>
+        <p>Getting an object from the pool. One dictionary lookup, a dequeue, and a fallback that grows the pool instead of failing.</p>
+<pre class="code"><span class="k">public</span> <span class="t">GameObject</span> <span class="f">Get</span>(<span class="t">GameObject</span> prefab, <span class="t">Vector2</span> position)
+{
+    <span class="k">if</span> (!poolMap.<span class="f">TryGetValue</span>(prefab, <span class="k">out var</span> queue))
+    {
+        queue = <span class="k">new</span> <span class="t">Queue</span>&lt;<span class="t">GameObject</span>&gt;();
+        poolMap[prefab] = queue;
+    }
+
+    <span class="t">GameObject</span> obj;
+    <span class="k">if</span> (queue.Count &gt; <span class="f">0</span>)
+        obj = queue.<span class="f">Dequeue</span>();
+    <span class="k">else</span>
+    {
+        obj = <span class="f">Instantiate</span>(prefab, transform);   <span class="c">// grow on demand</span>
+        instanceToPrefab[obj] = prefab;           <span class="c">// so Release() knows where it goes</span>
+    }
+
+    obj.transform.position = position;
+    obj.<span class="f">SetActive</span>(<span class="k">true</span>);
+    <span class="k">return</span> obj;
+}</pre>
+      </section>
+
+    </div>
+
+    <aside class="p-aside">
+      <div class="panel">
+        <ul class="facts">
+          <li><span class="k">Role</span><span class="v">Game programmer</span></li>
+          <li><span class="k">Engine</span><span class="v">Unity</span></li>
+          <li><span class="k">Language</span><span class="v">C#</span></li>
+          <li><span class="k">Context</span><span class="v">GDIM 33 vertical slice</span></li>
+          <li><span class="k">Platform</span><span class="v">Web (HTML5)</span></li>
+          <li><span class="k">Controls</span><span class="v">WASD, auto-attack</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Highlights</h3>
+        <ul class="highlight-list">
+          <li>Up to 300 active enemies, all pooled</li>
+          <li>Time-unlocked enemy types with weight ramps</li>
+          <li>Data-driven weapons with ScriptableObjects</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="p-next" aria-label="More projects">
+    <a href="get-me-out.html"><small>&larr; Previous</small><span>Get Me Out</span></a>
+    <a class="next" href="samurai-cat.html"><small>Next project &rarr;</small><span>Samurai Cat</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <span>&copy; <span data-year>2026</span> Weida Chen</span>
+    <a href="../index.html">Back to home</a>
+  </div>
+</footer>
+
+</body>
+</html>

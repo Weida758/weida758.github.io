@@ -3,643 +3,263 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weida Chen - Game Engineer</title>
-<meta name="description" content="Weida Chen, Game Engineer. Unity gameplay systems, C# combat and progression systems, and C++ graphics programming.">
+<title>Weida Chen | Game Engineer</title>
+<meta name="description" content="Weida Chen, game engineer. Gameplay systems in Unity/C# (state machines, combat, spawning, progression) and graphics programming in C++. CS + Game Design at UC Irvine.">
+<meta property="og:title" content="Weida Chen | Game Engineer">
+<meta property="og:description" content="Gameplay systems in Unity/C# and graphics programming in C++.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://weida758.github.io/">
+<meta property="og:image" content="https://weida758.github.io/images/get-me-out-gameplay.png">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f6f5e'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EWC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #f6f8fb;
-    --bg-alt: #eef2f5;
-    --surface: #ffffff;
-    --surface-strong: #fbfcfe;
-    --text: #15181d;
-    --text-secondary: #4b5563;
-    --text-tertiary: #7a8696;
-    --border: #dce3ea;
-    --accent: #1f6f78;
-    --accent-soft: #dceff1;
-    --link: #17636c;
-    --mono: 'IBM Plex Mono', monospace;
-    --serif: 'Source Serif 4', serif;
-    --sans: 'DM Sans', sans-serif;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: var(--sans);
-    background:
-      linear-gradient(180deg, #ffffff 0%, var(--bg) 340px),
-      var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a { color: var(--link); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-
-  /* ── NAV ── */
-  nav {
-    position: sticky;
-    top: 0; z-index: 100;
-    background: rgba(246,248,251,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-inner {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 52px;
-  }
-
-  .nav-name {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: 1rem;
-    color: var(--accent);
-  }
-
-  .nav-links { display: flex; gap: 1.75rem; list-style: none; }
-
-  .nav-links a {
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-    letter-spacing: 0.02em;
-  }
-  .nav-links a:hover { color: var(--text); text-decoration: none; }
-
-  .nav-toggle {
-    display: none; background: none; border: none; cursor: pointer;
-    flex-direction: column; gap: 4px;
-  }
-  .nav-toggle span { display: block; width: 18px; height: 1.5px; background: var(--text); }
-
-  /* ── HERO ── */
-  .hero {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 5rem 1.5rem 4rem;
-  }
-
-  .hero h1 {
-    font-family: var(--serif);
-    font-size: 2.4rem;
-    font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 1rem;
-    letter-spacing: 0;
-  }
-
-  .hero-subtitle {
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    max-width: 540px;
-    margin-bottom: 1.75rem;
-    font-weight: 300;
-  }
-
-  .hero-links {
-    display: flex;
-    gap: 1.5rem;
-    font-size: 0.85rem;
-    flex-wrap: wrap;
-  }
-
-  .hero-links a {
-    color: var(--text-secondary);
-    display: flex; align-items: center; gap: 4px;
-  }
-
-  .hero-links a:hover { color: var(--accent); }
-
-  .hero-links span {
-    color: var(--text-secondary);
-  }
-
-  .divider {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  .divider hr {
-    border: none;
-    border-top: 1px solid var(--border);
-  }
-
-  /* ── SECTION ── */
-  section {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 3.5rem 1.5rem;
-  }
-
-  .section-title {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-tertiary);
-    margin-bottom: 2rem;
-  }
-
-  /* ── PROJECTS ── */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-  }
-
-  .project {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    overflow: hidden;
-    border-radius: 8px;
-    box-shadow: 0 10px 28px rgba(26, 31, 38, 0.05);
-    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
-  }
-
-  .project:hover {
-    transform: translateY(-3px);
-    border-color: #b8cad3;
-    box-shadow: 0 18px 38px rgba(26, 31, 38, 0.09);
-  }
-
-  .project-image {
-    width: 100%;
-    aspect-ratio: 16/9;
-    background:
-      linear-gradient(135deg, #e8eef3 0%, #f7f9fb 55%, #e4f0ec 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .project-image img { width: 100%; height: 100%; object-fit: cover; }
-
-  .project-image-placeholder {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    color: var(--text-tertiary);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .project-info {
-    padding: 1.5rem;
-  }
-
-  .project-info h3 {
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin-bottom: 0.4rem;
-  }
-
-  .project-meta {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--text-tertiary);
-    margin-bottom: 0.75rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
-  .project-desc {
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
-    font-weight: 300;
-  }
-
-  .project-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 1rem;
-  }
-
-  .project-tech span {
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    color: var(--text-secondary);
-    background: var(--bg-alt);
-    border: 1px solid var(--border);
-    padding: 2px 8px;
-    letter-spacing: 0.03em;
-  }
-
-  .project-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-    font-size: 0.82rem;
-  }
-
-  .project-actions a { font-weight: 500; }
-
-  .study-panel {
-    background: var(--surface-strong);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.5rem;
-    box-shadow: 0 10px 28px rgba(26, 31, 38, 0.05);
-  }
-
-  .study-panel h3 {
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    margin-bottom: 0.6rem;
-  }
-
-  .study-panel p {
-    font-size: 0.92rem;
-    color: var(--text-secondary);
-    font-weight: 300;
-    max-width: 680px;
-  }
-
-  /* ── SKILLS ── */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-  }
-
-  .skill-category h3 {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-tertiary);
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .skill-category ul { list-style: none; }
-
-  .skill-category li {
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-    padding: 0.3rem 0;
-    font-weight: 300;
-  }
-
-  /* ── EXPERIENCE ── */
-  .exp-item {
-    display: grid;
-    grid-template-columns: 160px 1fr;
-    gap: 2rem;
-    margin-bottom: 2.25rem;
-    padding-bottom: 2.25rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-
-  .exp-date {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--text-tertiary);
-    padding-top: 3px;
-  }
-
-  .exp-content h3 {
-    font-family: var(--serif);
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-bottom: 0.15rem;
-  }
-
-  .exp-company {
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-    margin-bottom: 0.6rem;
-  }
-
-  .exp-desc {
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-    font-weight: 300;
-    max-width: 520px;
-  }
-
-  /* ── ABOUT ── */
-  .about-content { max-width: 600px; }
-
-  .about-content p {
-    font-size: 0.92rem;
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
-    font-weight: 300;
-  }
-
-  /* ── CONTACT ── */
-  .contact-content p {
-    font-size: 0.92rem;
-    color: var(--text-secondary);
-    margin-bottom: 1.5rem;
-    max-width: 480px;
-    font-weight: 300;
-  }
-
-  .contact-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .contact-list li {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    font-size: 0.88rem;
-  }
-
-  .contact-label {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    color: var(--text-tertiary);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    min-width: 70px;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem;
-    border-top: 1px solid var(--border);
-  }
-
-  footer p {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    color: var(--text-tertiary);
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-    .nav-toggle { display: flex; }
-    nav.open .nav-links {
-      display: flex; flex-direction: column;
-      position: absolute;
-      top: 52px; left: 0; right: 0;
-      background: rgba(246,248,251,0.97);
-      backdrop-filter: blur(12px);
-      padding: 1rem 1.5rem;
-      border-bottom: 1px solid var(--border);
-      gap: 0.75rem;
-    }
-    .hero h1 { font-size: 1.8rem; }
-    .projects-grid { grid-template-columns: 1fr; }
-    .skills-grid { grid-template-columns: 1fr 1fr; }
-    .exp-item { grid-template-columns: 1fr; gap: 0.25rem; }
-  }
-
-  @media (max-width: 480px) {
-    .skills-grid { grid-template-columns: 1fr; }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
 
-<nav id="navbar">
+<nav class="nav" id="nav">
   <div class="nav-inner">
-    <a href="#" class="nav-name">Weida Chen</a>
-    <button class="nav-toggle" onclick="this.closest('nav').classList.toggle('open')" aria-label="Toggle menu">
+    <a href="#top" class="brand">Weida Chen</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
       <span></span><span></span><span></span>
     </button>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#rendering">Rendering</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="Weida_Chen_Resume.pdf">Resume</a></li>
+      <li><a class="nav-icon" href="https://github.com/Weida758" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a></li>
+      <li><a class="nav-icon" href="https://www.linkedin.com/in/weida-chen-800457347/" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      </a></li>
     </ul>
   </div>
 </nav>
 
-<!-- HERO -->
-<header class="hero">
-  <h1>Weida Chen</h1>
-  <p class="hero-subtitle">Game Engineer</p>
-  <div class="hero-links">
-    <span>weidac490@gmail.com</span>
-    <a href="Weida_Chen_Resume.pdf">Resume</a>
-    <a href="https://github.com/Weida758">GitHub</a>
-    <a href="https://www.linkedin.com/in/weida-chen-800457347/">LinkedIn</a>
-  </div>
-</header>
+<main id="top">
 
-<div class="divider"><hr></div>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-title">Selected Work</div>
-
-  <div class="projects-grid">
-
-    <div class="project">
-      <div class="project-image">
-        <img src="GetMeOut.png" alt="Get Me Out gameplay screenshot">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <h1>Weida Chen</h1>
+      <p class="hero-role">Game Engineer &middot; Unity / C# &middot; C++</p>
+      <div class="hero-intro">
+        <p>Hi, I'm a junior at UC Irvine double majoring in Computer Science and Game Design &amp; Interactive Media. I'm working toward a career in game engineering, with a particular interest in gameplay programming and some computer graphics.</p>
+        <p>I love playing a wide variety of games. To name a few: the Dark Souls series, Hollow Knight, League of Legends, Nine Sols and Terraria. Experiencing these games is what inspired me to want to help create them too.</p>
       </div>
-      <div class="project-info">
-        <h3>Get Me Out</h3>
-        <div class="project-meta">
-          <span>Unity</span>
-          <span>&#183;</span>
-          <span>UCI 2026 Zotjam</span>
-        </div>
-        <p class="project-desc">2D instruction-card game awarded 2nd Judge Choice and 4th Audience Choice at UCI 2026 Zotjam. I implemented an idle/movement finite state machine integrating Unity Input System actions with card-triggered abilities, and a LinkedList-based deck with pre-game selection, last-in-first-out execution, and event-driven UI updates.</p>
-        <div class="project-tech">
-          <span>C#</span>
-          <span>Card & Deck System</span>
-          <span>State Machines</span>
-          <span>Input Architecture</span>
-          <span>Ability Systems</span>
-        </div>
-        <div class="project-actions">
-          <a href="https://github.com/Weida758/Get-Me-Out">Source Code &#8594;</a>
-          <a href="https://weida345.itch.io/get-me-out">Play on Itch &#8594;</a>
-        </div>
-      </div>
-    </div>
 
-    <div class="project">
-      <div class="project-image">
-        <img src="KnightmareSurvival.jpg" alt="Knight-mare Survival gameplay screenshot">
-      </div>
-      <div class="project-info">
-        <h3>Knight-mare Survival</h3>
-        <div class="project-meta">
-          <span>Unity</span>
-          <span>&#183;</span>
-          <span>School Project - Vertical Slice</span>
-        </div>
-        <p class="project-desc">Vampire Survivors-like 2D school project. I engineered weighted enemy spawning with timed unlocks, active-enemy caps, and scaling wave sizes and enemy stats. I built prefab-keyed object pools and a ScriptableObject-driven weapon and upgrade pipeline, with queued level-up events and paused gameplay during upgrade selection.</p>
-        <div class="project-tech">
-          <span>C#</span>
-          <span>Enemy Spawning</span>
-          <span>Object Pooling</span>
-          <span>Weapon Systems</span>
-          <span>ScriptableObjects</span>
-          <span>Event-Driven UI</span>
-        </div>
-        <div class="project-actions">
-          <a href="https://github.com/Weida758/GDIM33_VerticalSlice/tree/main/Knight-mare%20Survival/Assets/Scripts">Source Code &#8594;</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-image">
-        <img src="samurai_cat.png" alt="Samurai Cat gameplay screenshot">
-      </div>
-      <div class="project-info">
-        <h3>Samurai Cat</h3>
-        <div class="project-meta">
-          <span>Unity</span>
-          <span>&#183;</span>
-          <span>School Project - 2 months</span>
-        </div>
-        <p class="project-desc">Collaborative 2D platformer centered on pogo-style downward attacks. I worked on Rigidbody2D movement, double-jump and dash unlocks, one-way platform drop-through, checkpoint respawning, projectile hazards, and scene-to-scene spawn persistence.</p>
-        <div class="project-tech">
-          <span>C#</span>
-          <span>Rigidbody2D Controller</span>
-          <span>Pogo Attack</span>
-          <span>Checkpoint Respawn</span>
-        </div>
-        <div class="project-actions">
-          <a href="https://github.com/mAntonioCamacho/Samurai-Cat">Source Code &#8594;</a>
-          <a href="https://weida345.itch.io/samurai-cat">Play on Itch&#8594;</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<div class="divider"><hr></div>
-
-<!-- RENDERING -->
-<section id="rendering">
-  <div class="section-title">Graphics Programming</div>
-  <div class="exp-content">
-    <h3>CPU Path Tracer</h3>
-    <div class="project-meta"><span>C++</span></div>
-    <p class="project-desc">Implemented a CPU path tracer with ray-sphere intersections, recursive ray scattering, and diffuse, metallic, and dielectric materials. Added multisample antialiasing, gamma correction, and a configurable perspective camera with depth of field.</p>
-    <div class="project-tech">
-      <span>Ray Tracing</span><span>Material Scattering</span><span>Camera Projection</span>
-    </div>
-  </div>
-</section>
-
-<div class="divider"><hr></div>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-title">Skills</div>
-  <div class="skills-grid">
-    <div class="skill-category">
-      <h3>Languages</h3>
-      <ul>
-        <li>C++</li>
-        <li>C#</li>
-        <li>Python</li>
-      </ul>
-    </div>
-    <div class="skill-category">
-      <h3>Engines & Tools</h3>
-      <ul>
-        <li>Unity</li>
-        <li>Git &amp; GitHub</li>
-        <li>Visual Studio / Rider</li>
-      </ul>
-    </div>
-    <div class="skill-category">
-      <h3>Gameplay Engineering</h3>
-      <ul>
-        <li>Finite State Machines</li>
-        <li>Weapon &amp; Upgrade Systems</li>
-        <li>Object Pooling</li>
-        <li>ScriptableObject Data</li>
-        <li>Event-Driven Gameplay</li>
-      </ul>
-    </div>
-  </div>
-</section>
-<div class="divider"><hr></div>
-
-<!-- Education -->
-<section id="education">
-  <div class="section-title">Education</div>
-
-  <div class="exp-item">
-    <div class="exp-date">Expected June 2028</div>
-    <div class="exp-content">
-      <h3>University of California, Irvine</h3>
-      <p class="exp-desc">Double Major: Computer Science; Game Design and Interactive Media</p>
-      <p class="exp-desc"><strong>GPA: 3.85</strong></p>
-    </div>
-  </div>
-
-  <div style="margin-top: 1rem;">
-    <div class="skills-grid">
-      <div class="skill-category">
-        <h3>Relevant Coursework</h3>
+      <div class="currently">
+        <h2>Currently</h2>
         <ul>
-          <li>GDIM 31-32: Game Programming Series</li>
-          <li>GDIM 25 & GDIM 27: Game Design</li>
-          <li>Math 3A: Linear Algebra</li>
-          <li>ICS 45C: Programming in C/C++</li>
+          <li>B.S. Computer Science &amp; B.S. Game Design<span class="sep">//</span><span class="muted">UC Irvine, class of 2028</span></li>
         </ul>
       </div>
-      <div class="skill-category">
-        <h3>Engineering Coursework</h3>
-        <ul>
-          <li>CS 132 Computer Networks</li>
-          <li>GDIM 139 Game Engineering</li>
-          <li>ICS 46 Data Structures & Algorithms</li>
-        </ul>
+
+      <div class="hero-actions">
+        <a href="Weida_Chen_Resume.pdf" class="btn btn-primary">Resume</a>
+        <a href="https://weida345.itch.io/" class="btn">itch.io</a>
+        <a href="mailto:weidac490@gmail.com" class="btn">weidac490@gmail.com</a>
       </div>
     </div>
+  </header>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <h2 class="section-title">Selected Work</h2>
+
+      <div class="work-list">
+
+        <article class="work">
+          <div class="work-meta"><span>Game Jam &middot; Solo</span><span>Spring 2026</span></div>
+          <div class="work-body">
+            <div>
+              <h3>Get Me Out</h3>
+              <div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Input System</span></div>
+              <ul class="bullets">
+                <li>2nd Judge's Choice and 4th Audience Choice at UCI ZotJam 2026.</li>
+                <li>Implemented an idle/movement finite state machine integrating Unity Input System actions with card-triggered player abilities.</li>
+                <li>Implemented turn, jump, dash and gravity inversion using Rigidbody2D velocity, forces and gravity control.</li>
+                <li>Built a LinkedList-based deck with pre-game card selection, last-in-first-out execution and event-driven UI updates.</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-primary" href="projects/get-me-out.html">See more</a>
+                <a class="btn" href="https://weida345.itch.io/get-me-out">Play</a>
+                <a class="btn" href="https://github.com/Weida758/Get-Me-Out">Code</a>
+              </div>
+            </div>
+            <figure class="work-media">
+              <a class="frame" href="projects/get-me-out.html"><img class="pixel" src="images/get-me-out-gameplay.png" alt="Get Me Out: the robot Me in a red hellscape" loading="lazy"></a>
+              <figcaption>Puzzle card game: sequence instruction cards to guide a robot out of Hell.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work-meta"><span>School Project &middot; Vertical Slice</span><span>2026</span></div>
+          <div class="work-body">
+            <div>
+              <h3>Knight-mare Survival</h3>
+              <div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">ScriptableObjects</span></div>
+              <ul class="bullets">
+                <li>Engineered weighted enemy spawning with timed unlocks, a 300 active-enemy cap and time-based scaling of wave size and enemy stats.</li>
+                <li>Built prefab-keyed object pools for enemies, XP gems and VFX, prewarming and reusing instances instead of instantiating and destroying.</li>
+                <li>Built a modular weapon and upgrade pipeline on ScriptableObject data, with weapon levels and global damage bonuses.</li>
+                <li>Connected XP, level-up and death events to UI, queueing pending level-ups and pausing gameplay during upgrade selection.</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-primary" href="projects/knightmare-survival.html">See more</a>
+                <a class="btn" href="https://weida345.itch.io/knightmare-survival">Play</a>
+                <a class="btn" href="https://github.com/Weida758/GDIM33_VerticalSlice/tree/main/Knight-mare%20Survival/Assets/Scripts">Code</a>
+              </div>
+            </div>
+            <figure class="work-media">
+              <a class="frame" href="projects/knightmare-survival.html"><img class="pixel" src="images/knightmare-cover.jpg" alt="Knight-mare Survival title art" loading="lazy"></a>
+              <figcaption>Top-down auto-attack survival against ever-growing enemy waves.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work-meta"><span>School Project &middot; Team of 4</span><span>Spring 2025 &middot; 3 months</span></div>
+          <div class="work-body">
+            <div>
+              <h3>Samurai Cat</h3>
+              <div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Rigidbody2D</span></div>
+              <ul class="bullets">
+                <li>Built Rigidbody2D player movement with unlockable double jump and dash.</li>
+                <li>Implemented one-way platform drop-through, checkpoint respawning and projectile hazards.</li>
+                <li>Added spawn-point persistence so the player enters each new scene at the right spot.</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-primary" href="projects/samurai-cat.html">See more</a>
+                <a class="btn" href="https://weida345.itch.io/samurai-cat">Play</a>
+                <a class="btn" href="https://github.com/mAntonioCamacho/Samurai-Cat">Code</a>
+              </div>
+            </div>
+            <figure class="work-media">
+              <a class="frame" href="projects/samurai-cat.html"><img class="fit" src="images/samurai-cat-cover.png" alt="Samurai Cat cover art: Sam the samurai cat drawing his sword" loading="lazy"></a>
+              <figcaption>2D platformer built around a pogo-style downward slash.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work-meta"><span>Personal Project &middot; Solo</span><span>2026 &ndash; Present</span></div>
+          <div class="work-body">
+            <div>
+              <h3>Metroidvania Prototype</h3>
+              <div class="chips"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">In progress</span></div>
+              <ul class="bullets">
+                <li>Wrote a reusable state machine shared by the player and enemies, with grounded and airborne base states holding common transitions.</li>
+                <li>Built 11 player states, including wall slide, wall jump, air dash and jump attack, plus coyote time and variable jump height.</li>
+                <li>Built skeleton enemy AI that detects, chases and attacks the player with range, facing and cooldown checks.</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-primary" href="projects/metroidvania.html">See more</a>
+                <a class="btn" href="https://github.com/Weida758/MetroidvaniaCode">Code</a>
+              </div>
+            </div>
+            <figure class="work-media">
+              <a class="frame" href="projects/metroidvania.html">
+                <div class="state-art" aria-hidden="true">
+                  <span>Idle</span><span>Move</span><span>Jump</span><span>Fall</span>
+                  <span>WallSlide</span><span>WallJump</span><span>Dash</span><span>Attack</span>
+                  <span>JumpAttack</span><span class="enemy">EnemyIdle</span><span class="enemy">EnemyMove</span><span class="enemy">Battle</span>
+                </div>
+              </a>
+              <figcaption>Combat platformer prototype. Solid: player states, dashed: enemy states.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work-meta"><span>Graphics &middot; Personal Project</span><span>2026</span></div>
+          <div class="work-body">
+            <div>
+              <h3>CPU Path Tracer</h3>
+              <div class="chips"><span class="chip">C++</span><span class="chip">Ray Tracing</span></div>
+              <ul class="bullets">
+                <li>Implemented a CPU path tracer with ray-sphere intersections, recursive ray scattering, and diffuse, metallic and dielectric materials.</li>
+                <li>Implemented multisample antialiasing, gamma correction and a configurable perspective camera with depth of field.</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-primary" href="projects/path-tracer.html">See more</a>
+                <a class="btn" href="https://github.com/Weida758/RayTracingOneWeekend">Code</a>
+              </div>
+            </div>
+            <figure class="work-media">
+              <a class="frame" href="projects/path-tracer.html"><img src="images/path-tracer-early.png" alt="Path tracer output: a sphere shaded by surface normals against a sky gradient" loading="lazy"></a>
+              <figcaption>Offline renderer built by working through <em>Ray Tracing in One Weekend</em>.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- OTHER WORK -->
+  <section class="section" id="other">
+    <div class="container">
+      <h2 class="section-title">Other Work</h2>
+      <ul class="more-list">
+        <li><a href="https://github.com/Weida758/3DCode"><b>3D Character &amp; Inventory Prototype</b><span>Unity, C#: orbit camera, player FSM, drag-and-drop inventory</span></a></li>
+        <li><a href="https://joeie.itch.io/cosmic-combat"><b>Cosmic Combat</b><span>Team fighting game &middot; UCI Game Jam 2025</span></a></li>
+        <li><a href="https://joeie.itch.io/pigs-and-birds"><b>Pigs and Birds</b><span>Team strategy game &middot; UCI Game Jam 2025</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="rows">
+        <div class="row"><div class="row-label">Languages</div><div class="row-value">C++, C#, Python</div></div>
+        <div class="row"><div class="row-label">Engine &amp; Tools</div><div class="row-value">Unity, Unity Input System, Git &amp; GitHub, Visual Studio, Rider</div></div>
+        <div class="row"><div class="row-label">Gameplay</div><div class="row-value">Finite state machines, enemy AI, object pooling, ScriptableObject data, event-driven UI, 2D physics</div></div>
+        <div class="row"><div class="row-label">Fundamentals</div><div class="row-value">OOP/OOD, data structures &amp; algorithms, linear algebra, path tracing</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <div class="edu-head">
+        <h3>University of California, Irvine</h3>
+        <span>Expected June 2028</span>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="row-label">Majors</div><div class="row-value">B.S. Computer Science; B.S. Game Design &amp; Interactive Media</div></div>
+        <div class="row"><div class="row-label">GPA</div><div class="row-value">3.85</div></div>
+        <div class="row"><div class="row-label">Coursework</div><div class="row-value">Game Engineering (GDIM 139), Game Programming Series (GDIM 31&ndash;32), Programming in C/C++ (ICS 45C), Data Structures &amp; Algorithms (ICS 46), Computer Networks (CS 132), Linear Algebra (Math 3A), Game Design (GDIM 25, 27)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p>The best way to reach me is email at <a class="link" href="mailto:weidac490@gmail.com">weidac490@gmail.com</a>. You can also find me on <a class="link" href="https://www.linkedin.com/in/weida-chen-800457347/">LinkedIn</a> and <a class="link" href="https://github.com/Weida758">GitHub</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <span>&copy; <span data-year>2026</span> Weida Chen</span>
+    <a href="#top">Back to top</a>
   </div>
-</section>
-
-<div class="divider"><hr></div>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-title">Contact</div>
-  <div class="contact-content">
-    <ul class="contact-list">
-      <li><span class="contact-label">Email</span> weidac490@gmail.com</li>
-      <li><span class="contact-label">GitHub</span> <a href="https://github.com/Weida758">GitHub</a></li>
-      <li><span class="contact-label">LinkedIn</span> <a href="https://www.linkedin.com/in/weida-chen-800457347/">LinkedIn</a></li>
-    </ul>
-  </div>
-</section>
-
-<footer>
-  <p>&copy; 2026 Weida Chen</p>
 </footer>
 
 </body>

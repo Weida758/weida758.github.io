@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPU Path Tracer | Weida Chen</title>
+<meta name="description" content="A CPU path tracer in C++: ray-sphere intersection, recursive scattering, diffuse/metal/glass materials, antialiasing, gamma correction and depth of field.">
+<meta property="og:title" content="CPU Path Tracer | Weida Chen">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f6f5e'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EWC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js" defer></script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">Weida Chen</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#education">Education</a></li>
+      <li><a href="../Weida_Chen_Resume.pdf">Resume</a></li>
+      <li><a class="nav-icon" href="https://github.com/Weida758" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a></li>
+      <li><a class="nav-icon" href="https://www.linkedin.com/in/weida-chen-800457347/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container">
+  <a class="crumb" href="../index.html#projects">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+    All projects
+  </a>
+
+  <header class="p-header">
+    <div class="chips">
+      <span class="chip">C++</span>
+      <span class="chip">Graphics</span>
+      <span class="chip">Personal project</span>
+    </div>
+    <h1>CPU Path Tracer</h1>
+    <p class="p-summary">An offline renderer in C++ that simulates light bouncing around a scene to produce soft shadows, reflections and refraction. I built it by working through <em>Ray Tracing in One Weekend</em>, writing every piece myself, from the vector math up to the camera.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://github.com/Weida758/RayTracingOneWeekend">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>
+        Source code
+      </a>
+      <a class="btn" href="https://raytracing.github.io/">Reference book</a>
+    </div>
+  </header>
+
+  <!-- Replace with your final materials render (convert the .ppm to .png and save it in images/) -->
+  <figure class="p-figure">
+    <div class="p-hero contain">
+      <img src="../images/path-tracer-early.png" alt="A sphere shaded by its surface normals against a blue sky gradient">
+    </div>
+    <figcaption>Early output from the renderer: a sphere shaded by surface normals.</figcaption>
+  </figure>
+
+  <div class="p-layout">
+    <div class="p-main">
+
+      <section>
+        <h2>Features</h2>
+        <div class="system-list">
+          <div class="system">
+            <div>
+              <h3>Ray-sphere intersection</h3>
+              <p>Solves the ray-sphere quadratic and keeps the nearest hit within a valid interval. Hits are found through a shared <code>hittable</code> interface, so a list of objects behaves like a single object.</p>
+            </div>
+          </div>
+          <div class="system">
+            <div>
+              <h3>Materials: diffuse, metal, glass</h3>
+              <p>Lambertian diffuse scattering, metal reflection with adjustable fuzz, and dielectric refraction. The glass uses Schlick's approximation for reflectance and handles total internal reflection. A sphere inside a sphere with an inverted refractive index makes a hollow glass bubble.</p>
+            </div>
+          </div>
+          <div class="system">
+            <div>
+              <h3>Antialiasing &amp; gamma</h3>
+              <p>Takes multiple jittered samples per pixel and averages them, then gamma-corrects the linear result for display.</p>
+            </div>
+          </div>
+          <div class="system">
+            <div>
+              <h3>Perspective camera with depth of field</h3>
+              <p>A configurable perspective camera. It simulates a thin lens, so objects away from the focus distance blur naturally.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Per-pixel pipeline</h2>
+        <div class="flow" data-flow>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="rt-step-1"><b>Camera ray</b><small>Random sample inside the pixel</small><span class="flow-hint">View code</span></button>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="rt-step-2"><b>World hit</b><small>Nearest intersection</small><span class="flow-hint">View code</span></button>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="rt-step-3"><b>Scatter</b><small>Material picks a bounce and recurses</small><span class="flow-hint">View code</span></button>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="rt-step-4"><b>Accumulate</b><small>Average samples per pixel</small><span class="flow-hint">View code</span></button>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="rt-step-5"><b>Write PPM</b><small>Gamma-correct and output</small><span class="flow-hint">View code</span></button>
+</div>
+<p class="flow-caption">Select a step to see the code behind it. Current scene: 100 samples per pixel, up to 50 bounces, 16:9 output.</p>
+<div class="flow-panels">
+<div class="flow-panel" id="rt-step-1">
+<h3>Camera ray</h3>
+<p>Each sample aims at a random point inside the pixel&rsquo;s square instead of its center. Averaging those samples is what antialiases edges.</p>
+<div class="flow-file"><span>camera.h</span><a class="link" href="https://github.com/Weida758/RayTracingOneWeekend/blob/main/camera.h#L72-L89">Lines 72&ndash;89 on GitHub &rarr;</a></div>
+<pre class="code"><span class="t">ray</span> get_ray(<span class="k">int</span> i, <span class="k">int</span> j) <span class="k">const</span> {
+    <span class="c">// Construct a camera ray originating from the origin and directed at randomly sampled</span>
+    <span class="c">// point around the pixel location i, j.</span>
+
+    <span class="c">// Find the location within a pixel</span>
+    <span class="t">point3</span> offset = sample_square();
+    <span class="t">point3</span> pixel_sample = pixel00_loc + ((i + offset.x()) * pixel_delta_u) + ((j + offset.y()) * pixel_delta_v);
+
+    <span class="t">point3</span> ray_origin = center;
+    <span class="t">vec3</span> ray_direction = pixel_sample - ray_origin;
+
+    <span class="k">return</span> <span class="t">ray</span>(ray_origin, ray_direction);
+}
+
+<span class="t">vec3</span> sample_square() <span class="k">const</span> {
+    <span class="c">// Returns the vector to a random point in the [-.5, -.5] - [+.5,+.5] unit square</span>
+    <span class="k">return</span> <span class="t">vec3</span>(random_double() - 0.5, random_double() - 0.5, 0);
+}</pre>
+</div>
+<div class="flow-panel" id="rt-step-2">
+<h3>World hit</h3>
+<p>Ray&ndash;sphere intersection solves a quadratic, using the half-b form to drop a few multiplications, and keeps the nearest root inside the valid interval.</p>
+<div class="flow-file"><span>sphere.h</span><a class="link" href="https://github.com/Weida758/RayTracingOneWeekend/blob/main/sphere.h#L11-L45">Lines 11&ndash;45 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">bool</span> hit(<span class="k">const</span> <span class="t">ray</span>&amp; r, <span class="t">interval</span> ray_t, <span class="t">hit_record</span>&amp; rec) <span class="k">const</span> <span class="k">override</span> {
+    <span class="t">vec3</span> oToC = center - r.origin();
+
+    <span class="c">// a = direction dot direction</span>
+    <span class="k">double</span> a = r.direction().length_squared();
+    <span class="c">// let b = 2h</span>
+    <span class="c">// b = 2*rayDirection dot the rayorigin to center of sphere</span>
+    <span class="k">double</span> h = dot(r.direction(), oToC);
+    <span class="k">double</span> c = oToC.length_squared() - radius * radius;
+
+
+    <span class="k">double</span> discriminant = h * h - a * c;
+    <span class="k">if</span> (discriminant &lt; 0) {
+        <span class="k">return</span> <span class="k">false</span>;
+    }
+
+    <span class="k">double</span> sqrtd = <span class="k">std</span>::sqrt(discriminant);
+
+    <span class="c">// Find the nearest root that lies in the acceptable range</span>
+    <span class="k">double</span> root = (h - sqrtd) / a;
+
+    <span class="k">if</span> (!ray_t.surrounds(root)) {
+        root = (h + sqrtd) / a;
+        <span class="k">if</span> (!ray_t.surrounds(root)) {
+            <span class="k">return</span> <span class="k">false</span>;
+        }
+    }
+
+    rec.t = root;
+    rec.p = r.at(rec.t);
+    <span class="t">vec3</span> outward_normal = (rec.p - center) / radius;
+    rec.set_face_normal(r, outward_normal);
+    rec.mat = mat;
+
+    <span class="k">return</span> <span class="k">true</span>;</pre>
+</div>
+<div class="flow-panel" id="rt-step-3">
+<h3>Scatter</h3>
+<p>On a hit, the material decides the bounce direction and how much light it absorbs, and <code>ray_color</code> recurses until the ray escapes to the sky or hits the bounce limit.</p>
+<div class="flow-file"><span>camera.h</span><a class="link" href="https://github.com/Weida758/RayTracingOneWeekend/blob/main/camera.h#L91-L114">Lines 91&ndash;114 on GitHub &rarr;</a></div>
+<pre class="code"><span class="t">color</span> ray_color(<span class="k">const</span> <span class="t">ray</span>&amp; r, <span class="k">int</span> depth, <span class="k">const</span> <span class="t">hittable</span>&amp; world) <span class="k">const</span> {
+    <span class="c">// If we've exceeded the ray bounce limit, no more light is gathered</span>
+    <span class="k">if</span> (depth &lt;= 0) {
+        <span class="k">return</span> <span class="t">color</span>(0, 0, 0);
+    }
+
+    <span class="t">hit_record</span> rec;
+
+    <span class="c">// The hit object's color</span>
+    <span class="k">if</span> (world.hit(r, <span class="t">interval</span>(0.001, infinity), rec)) {
+        <span class="t">ray</span> scattered;
+        <span class="t">color</span> attenuation;
+        <span class="c">// If the ray bounces off the material, apply attenuation on the color</span>
+        <span class="k">if</span> (rec.mat-&gt;scatter(r, rec, attenuation, scattered)) {
+            <span class="k">return</span> attenuation * ray_color(scattered, depth - 1, world);
+        }
+        <span class="k">return</span> <span class="t">color</span>(0,0,0);
+    }
+
+    <span class="c">// The color of the pixel if nothing is hit by the ray</span>
+    <span class="t">vec3</span> unit_direction = unit_vector(r.direction());
+    <span class="k">auto</span> a = 0.5 * (unit_direction.y() + 1.0);
+    <span class="k">return</span> (1.0 - a) * <span class="t">color</span>(1, 1, 1) + a * <span class="t">color</span>(0.5, 0.7, 1.0);
+}</pre>
+<div class="flow-file"><span>material.h</span><a class="link" href="https://github.com/Weida758/RayTracingOneWeekend/blob/main/material.h#L20-L45">Lines 20&ndash;45 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">bool</span> scatter(<span class="k">const</span> <span class="t">ray</span>&amp; r_in, <span class="k">const</span> <span class="t">hit_record</span>&amp; rec, <span class="t">color</span>&amp; attenuation, <span class="t">ray</span>&amp; scattered) <span class="k">const</span> <span class="k">override</span>{
+    <span class="t">vec3</span> scatter_direction = rec.normal + random_unit_vector();
+
+    <span class="k">if</span> (scatter_direction.near_zero()) {
+        scatter_direction = rec.normal;
+    }
+    scattered = <span class="t">ray</span>(rec.p, scatter_direction);
+    attenuation = albedo;
+    <span class="k">return</span> <span class="k">true</span>;
+}
+
+<span class="c">// ...</span>
+
+<span class="k">bool</span> scatter(<span class="k">const</span> <span class="t">ray</span>&amp; r_in, <span class="k">const</span> <span class="t">hit_record</span>&amp; rec, <span class="t">color</span>&amp; attenuation, <span class="t">ray</span>&amp; scattered) <span class="k">const</span> <span class="k">override</span> {
+    <span class="t">vec3</span> reflected = reflect(r_in.direction(), rec.normal);
+    reflected = unit_vector(reflected) + (fuzz * random_unit_vector());
+    scattered = <span class="t">ray</span>(rec.p, reflected);
+    attenuation = albedo;
+    <span class="k">return</span> <span class="k">true</span>;
+}</pre>
+</div>
+<div class="flow-panel" id="rt-step-4">
+<h3>Accumulate</h3>
+<p>The render loop sums every sample for a pixel, then scales by 1 / samples before writing it out.</p>
+<div class="flow-file"><span>camera.h</span><a class="link" href="https://github.com/Weida758/RayTracingOneWeekend/blob/main/camera.h#L16-L34">Lines 16&ndash;34 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">void</span> render(<span class="k">const</span> <span class="t">hittable</span>&amp; world) {
+    initialize();
+
+    <span class="k">std</span>::cout &lt;&lt; <span class="s">"P3\n"</span> &lt;&lt; image_width &lt;&lt; ' ' &lt;&lt; image_height &lt;&lt; <span class="s">"\n255\n"</span>;
+
+    <span class="k">for</span> (<span class="k">int</span> j = 0; j &lt; image_height; j++) {
+        <span class="k">std</span>::clog &lt;&lt; <span class="s">"\rScanlines remaining: "</span> &lt;&lt; (image_height - j) &lt;&lt; ' ' &lt;&lt; <span class="k">std</span>::flush;
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; image_width; i++) {
+            <span class="t">color</span> pixel_color(0, 0, 0);
+            <span class="k">for</span> (<span class="k">int</span> sample = 0; sample &lt; samples_per_pixel; sample++) {
+                <span class="t">ray</span> r = get_ray(i, j);
+                pixel_color += ray_color(r, max_depth, world);
+            }
+            write_color(<span class="k">std</span>::cout, pixel_samples_scale * pixel_color);
+        }
+    }
+
+    <span class="k">std</span>::clog &lt;&lt; <span class="s">"\rDone. \n"</span>;
+}</pre>
+</div>
+<div class="flow-panel" id="rt-step-5">
+<h3>Write PPM</h3>
+<p>Each pixel is gamma-corrected (gamma 2, a square root), clamped and written as plain-text PPM.</p>
+<div class="flow-file"><span>color.h</span><a class="link" href="https://github.com/Weida758/RayTracingOneWeekend/blob/main/color.h#L10-L36">Lines 10&ndash;36 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">inline</span> <span class="k">double</span> linear_to_gamma(<span class="k">double</span> linear_component) {
+    <span class="k">if</span> (linear_component &gt; 0) {
+        <span class="k">return</span> <span class="k">std</span>::sqrt(linear_component);
+
+    }
+    <span class="k">return</span> 0;
+}
+
+<span class="k">void</span> write_color(<span class="k">std</span>::<span class="t">ostream</span>&amp; <span class="k">out</span>, <span class="k">const</span> <span class="t">color</span>&amp; pixel_color) {
+    <span class="k">auto</span> r = pixel_color.x();
+    <span class="k">auto</span> g = pixel_color.y();
+    <span class="k">auto</span> b = pixel_color.z();
+
+    <span class="c">// Apply a linear to gamma transform for gamma 2</span>
+    r = linear_to_gamma(r);
+    g = linear_to_gamma(g);
+    b = linear_to_gamma(b);
+
+    <span class="c">// Translate the [0, 1] component values to the byte range [0, 255]</span>
+    <span class="k">static</span> <span class="k">const</span> <span class="t">interval</span> intensity(0.000, 0.999);
+    <span class="k">int</span> rbyte = <span class="k">int</span>(256 * intensity.clamp(r));
+    <span class="k">int</span> gbyte = <span class="k">int</span>(256 * intensity.clamp(g));
+    <span class="k">int</span> bbyte = <span class="k">int</span>(256 * intensity.clamp(b));
+
+    <span class="c">// Write out the pixel color components.</span>
+    <span class="k">out</span> &lt;&lt; rbyte &lt;&lt; ' ' &lt;&lt; gbyte &lt;&lt; ' ' &lt;&lt; bbyte &lt;&lt; <span class="s">"\n"</span>;
+}</pre>
+</div>
+</div>
+      </section>
+
+      <section>
+        <h2>Scene setup</h2>
+        <p>The scene is built from shared materials and a list of spheres. The hollow glass sphere is just a second sphere with an inverted refractive index nested inside the first.</p>
+<pre class="code"><span class="k">auto</span> material_ground = <span class="f">make_shared</span>&lt;<span class="t">lambertian</span>&gt;(<span class="t">color</span>(<span class="f">0.8</span>, <span class="f">0.8</span>, <span class="f">0.0</span>));
+<span class="k">auto</span> material_center = <span class="f">make_shared</span>&lt;<span class="t">lambertian</span>&gt;(<span class="t">color</span>(<span class="f">0.1</span>, <span class="f">0.2</span>, <span class="f">0.5</span>));
+<span class="k">auto</span> material_left   = <span class="f">make_shared</span>&lt;<span class="t">dielectric</span>&gt;(<span class="f">1.50</span>);
+<span class="k">auto</span> material_bubble = <span class="f">make_shared</span>&lt;<span class="t">dielectric</span>&gt;(<span class="f">1.00</span> / <span class="f">1.50</span>);  <span class="c">// air inside glass</span>
+<span class="k">auto</span> material_right  = <span class="f">make_shared</span>&lt;<span class="t">metal</span>&gt;(<span class="t">color</span>(<span class="f">0.8</span>, <span class="f">0.6</span>, <span class="f">0.2</span>), <span class="f">1</span>);
+
+world.<span class="f">add</span>(<span class="f">make_shared</span>&lt;<span class="t">sphere</span>&gt;(<span class="t">point3</span>(-<span class="f">1.0</span>, <span class="f">0.0</span>, -<span class="f">1.0</span>), <span class="f">0.5</span>, material_left));
+world.<span class="f">add</span>(<span class="f">make_shared</span>&lt;<span class="t">sphere</span>&gt;(<span class="t">point3</span>(-<span class="f">1.0</span>, <span class="f">0.0</span>, -<span class="f">1.0</span>), <span class="f">0.4</span>, material_bubble));
+
+<span class="t">Camera</span> cam;
+cam.samples_per_pixel = <span class="f">100</span>;
+cam.max_depth         = <span class="f">50</span>;
+cam.<span class="f">render</span>(world);</pre>
+      </section>
+
+      <section>
+        <h2>Code structure</h2>
+        <div class="chips">
+          <span class="chip">vec3.h</span><span class="chip">ray.h</span><span class="chip">interval.h</span><span class="chip">hittable.h</span>
+          <span class="chip">hittable_list.h</span><span class="chip">sphere.h</span><span class="chip">material.h</span><span class="chip">camera.h</span><span class="chip">color.h</span>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="p-aside">
+      <div class="panel">
+        <ul class="facts">
+          <li><span class="k">Language</span><span class="v">C++</span></li>
+          <li><span class="k">Type</span><span class="v">Offline CPU renderer</span></li>
+          <li><span class="k">Output</span><span class="v">PPM image</span></li>
+          <li><span class="k">Reference</span><span class="v">Ray Tracing in One Weekend</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>What it shows</h3>
+        <ul class="highlight-list">
+          <li>3D vector math and linear algebra</li>
+          <li>Polymorphic scene and material design in C++</li>
+          <li>Monte Carlo sampling basics</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="p-next" aria-label="More projects">
+    <a href="metroidvania.html"><small>&larr; Previous</small><span>Metroidvania Prototype</span></a>
+    <a class="next" href="get-me-out.html"><small>Back to start &rarr;</small><span>Get Me Out</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <span>&copy; <span data-year>2026</span> Weida Chen</span>
+    <a href="../index.html">Back to home</a>
+  </div>
+</footer>
+
+</body>
+</html>

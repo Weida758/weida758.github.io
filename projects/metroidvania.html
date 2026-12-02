@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metroidvania Prototype | Weida Chen</title>
+<meta name="description" content="Metroidvania prototype in Unity/C#: hierarchical player state machine with wall slide, wall jump, dash and coyote time, plus state-driven enemy AI.">
+<meta property="og:title" content="Metroidvania Prototype | Weida Chen">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f6f5e'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EWC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js" defer></script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">Weida Chen</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#education">Education</a></li>
+      <li><a href="../Weida_Chen_Resume.pdf">Resume</a></li>
+      <li><a class="nav-icon" href="https://github.com/Weida758" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a></li>
+      <li><a class="nav-icon" href="https://www.linkedin.com/in/weida-chen-800457347/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container">
+  <a class="crumb" href="../index.html#projects">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+    All projects
+  </a>
+
+  <header class="p-header">
+    <div class="chips">
+      <span class="chip chip-accent">In progress</span>
+      <span class="chip">Personal project</span>
+      <span class="chip">Solo</span>
+    </div>
+    <h1>Metroidvania Prototype</h1>
+    <p class="p-summary">A combat platformer I'm building to practice clean, reusable character architecture. One state machine class drives both the player and the enemies. Movement uses the tricks that make platformers feel good: coyote time, variable jump height, wall slides, wall jumps and an air dash.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://github.com/Weida758/MetroidvaniaCode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>
+        Browse the scripts
+      </a>
+    </div>
+  </header>
+
+  <!-- Replace with a gameplay GIF/video once there's a build worth showing:
+       <video src="../images/metroidvania.webm" autoplay muted loop playsinline></video> -->
+  <figure class="p-figure">
+    <div class="p-hero">
+      <div class="state-art" aria-hidden="true">
+        <span>Idle</span><span>Move</span><span>BasicAttack</span><span>Jump</span>
+        <span>Fall</span><span>JumpAttack</span><span>WallSlide</span><span>WallJump</span>
+        <span>Dash</span><span class="enemy">EnemyIdle</span><span class="enemy">EnemyMove</span><span class="enemy">Battle</span>
+      </div>
+    </div>
+    <figcaption>State classes in the prototype. Solid: player states, dashed: enemy states.</figcaption>
+  </figure>
+
+  <div class="p-layout">
+    <div class="p-main">
+
+      <section>
+        <h2>Hierarchical state machine</h2>
+        <p>Each state has <code>Enter</code>, <code>Update</code>, <code>FixedUpdate</code> and <code>Exit</code>. The <code>StateMachine</code> handles transitions and forwards Unity's update calls to the active state, so physics code stays in <code>FixedUpdate</code>. The same machine runs the player and the enemies.</p>
+        <p>Shared behavior lives in base states. <strong>Grounded</strong> states (Idle, Move) handle jumping, attacking and walking off ledges, and reset coyote time and air-dash charges on landing. <strong>Airborne</strong> states (Jump, Fall) handle air control. Each concrete state only adds what's unique to it.</p>
+
+        <div class="states" style="margin-top:1.25rem">
+          <div class="state">Grounded<small>Idle &middot; Move</small></div>
+          <div class="state-link">
+            <span>jump / ledge</span>
+            <svg viewBox="0 0 48 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h42M38 2l6 4-6 4M46 13H4M10 9l-6 4 6 4"/></svg>
+            <span>land</span>
+          </div>
+          <div class="state">Airborne<small>Jump &middot; Fall</small></div>
+          <div class="states-foot">
+            <span>Plus:</span>
+            <span class="chip">BasicAttack</span><span class="chip">JumpAttack</span><span class="chip">WallSlide</span><span class="chip">WallJump</span><span class="chip">Dash</span>
+          </div>
+        </div>
+<pre class="code" style="margin-top:1.25rem"><span class="k">public void</span> <span class="f">ChangeState</span>(<span class="t">CharacterBaseState</span> newState)
+{
+    currentState.<span class="f">Exit</span>();
+    currentState = newState;
+    currentState.<span class="f">Enter</span>();
+}
+
+<span class="k">public void</span> <span class="f">UpdateActiveState</span>()      =&gt; currentState.<span class="f">Update</span>();
+<span class="k">public void</span> <span class="f">FixedUpdateActiveState</span>() =&gt; currentState.<span class="f">FixedUpdate</span>();</pre>
+      </section>
+
+      <section>
+        <h2>Movement feel</h2>
+        <div class="system-list">
+          <div class="system">
+            <div>
+              <h3>Coyote time &amp; variable jump height</h3>
+              <p>Players can still jump for a moment after leaving a ledge. Holding jump goes higher, up to a maximum hold time and a capped upward speed. Releasing early drops straight into the fall state.</p>
+            </div>
+          </div>
+          <div class="system">
+            <div>
+              <h3>Wall slide, wall jump &amp; wall dash</h3>
+              <p>Dashing while on a wall flips the character and dashes away from it. Gravity turns off for the length of the dash. Air dashes are counted and reset on landing.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Enemy AI</h2>
+        <p>Skeleton enemies idle and move until they detect the player. Then they enter a <strong>battle state</strong>: move speed doubles, and a battle timer refreshes every frame the player stays in view. If the timer runs out, they give up and go back to idle. Inside the battle state they attack only when the player is in range, they're facing the player and their attack cooldown has passed. Otherwise they chase, unless a wall is in the way.</p>
+        <div class="flow" data-flow>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="mv-step-1"><b>Idle</b><small>Wait on a timer, watch for the player</small><span class="flow-hint">View code</span></button>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="mv-step-2"><b>Move</b><small>Walk until a wall or ledge</small><span class="flow-hint">View code</span></button>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="mv-step-3"><b>Battle</b><small>Chase at 2&times; speed, refresh timer</small><span class="flow-hint">View code</span></button>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="mv-step-4"><b>Attack</b><small>Play the attack, then reset cooldown</small><span class="flow-hint">View code</span></button>
+</div>
+<p class="flow-caption">Select a step to see the code behind it.</p>
+<div class="flow-panels">
+<div class="flow-panel" id="mv-step-1">
+<h3>Idle</h3>
+<p>Idle counts down a timer, then switches to Move. Both inherit from a grounded base state that switches to Battle the moment the player is detected.</p>
+<div class="flow-file"><span>Enemy_Idle.cs</span><a class="link" href="https://github.com/Weida758/MetroidvaniaCode/blob/main/Scripts/CharacterScripts/Enemy/States/Enemy_Idle.cs#L9-L29">Lines 9&ndash;29 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">public</span> <span class="k">override</span> <span class="k">void</span> Enter()
+{
+    <span class="k">base</span>.Enter();
+
+    stateTimer = enemy.movementComponent.idleTimer;
+}
+
+<span class="k">public</span> <span class="k">override</span> <span class="k">void</span> Update()
+{
+    <span class="k">base</span>.Update();
+    stateTimer -= <span class="t">Time</span>.deltaTime;
+
+    <span class="k">if</span> (stateTimer &lt;= 0)
+    {
+        <span class="k">if</span> (enemy.movementComponent != <span class="k">null</span>)
+        {
+            stateMachine.ChangeState(enemy.moveState);
+        }
+
+    }
+}</pre>
+<div class="flow-file"><span>Enemy_GroundedState.cs</span><a class="link" href="https://github.com/Weida758/MetroidvaniaCode/blob/main/Scripts/CharacterScripts/Enemy/States/Enemy_GroundedState.cs#L9-L17">Lines 9&ndash;17 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">public</span> <span class="k">override</span> <span class="k">void</span> Update()
+{
+    <span class="k">base</span>.Update();
+
+    <span class="k">if</span> (enemy.PlayerDetection())
+    {
+        stateMachine.ChangeState(enemy.battleState);
+    }
+}</pre>
+</div>
+<div class="flow-panel" id="mv-step-2">
+<h3>Move</h3>
+<p>Move turns the enemy around on entry, then walks forward. When it runs out of ground or hits a wall it stops and drops back to Idle, which gives a simple back-and-forth patrol.</p>
+<div class="flow-file"><span>Enemy_Move.cs</span><a class="link" href="https://github.com/Weida758/MetroidvaniaCode/blob/main/Scripts/CharacterScripts/Enemy/States/Enemy_Move.cs#L9-L37">Lines 9&ndash;37 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">public</span> <span class="k">override</span> <span class="k">void</span> Enter()
+{
+    <span class="k">base</span>.Enter();
+    enemy.Flip();
+
+}
+
+<span class="k">public</span> <span class="k">override</span> <span class="k">void</span> Update()
+{
+    <span class="k">base</span>.Update();
+
+    enemy.movementComponent.SetVelocity(enemy.movementComponent.moveSpeed * enemy.facingDir, enemy.movementComponent.rb.linearVelocity.y);
+
+    <span class="k">if</span> (!enemy.groundDetected)
+    {
+        enemy.movementComponent.SetVelocity(0, enemy.Rb.linearVelocity.y);
+        stateMachine.ChangeState(enemy.idleState);
+        <span class="t">Debug</span>.Log(<span class="s">"Ground Not Detected"</span>);
+        <span class="k">return</span>;
+    }
+
+    <span class="k">if</span> (enemy.wallDetected)
+    {
+        enemy.movementComponent.SetVelocity(0, enemy.Rb.linearVelocity.y);
+        stateMachine.ChangeState(enemy.idleState);
+        <span class="t">Debug</span>.Log(<span class="s">"Wall Detected"</span>);
+        <span class="k">return</span>;
+    }
+}</pre>
+</div>
+<div class="flow-panel" id="mv-step-3">
+<h3>Battle</h3>
+<p>Battle keeps refreshing its timer while the player stays detected and gives up when it expires. It attacks only when in range, facing the player and off cooldown, and otherwise chases unless a wall is in the way.</p>
+<div class="flow-file"><span>Enemy_BattleState.cs</span><a class="link" href="https://github.com/Weida758/MetroidvaniaCode/blob/main/Scripts/CharacterScripts/Enemy/States/Enemy_BattleState.cs#L27-L60">Lines 27&ndash;60 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">public</span> <span class="k">override</span> <span class="k">void</span> Update()
+{
+    <span class="k">base</span>.Update();
+    enemy.currentAttackCooldown -= <span class="t">Time</span>.deltaTime;
+
+    <span class="k">if</span> (enemy.PlayerDetection())
+    {
+        UpdateBattleTimer();
+    }
+
+    <span class="k">if</span> (BattleTimeIsOver())
+    {
+        stateMachine.ChangeState(enemy.idleState);
+        <span class="t">Debug</span>.Log(<span class="s">"Battle Time Over"</span>);
+        <span class="k">return</span>;
+    }
+
+    <span class="k">if</span> (WithinAttackRange() &amp;&amp; enemy.facingDir == DirectionToPlayer() &amp;&amp; playerTransform.position.y &lt; enemy.spriteBoundY + 2)
+    {
+        <span class="k">if</span> (enemy.currentAttackCooldown &lt;= 0)
+        {
+            stateMachine.ChangeState(enemy.attackState);
+        }
+    }
+    <span class="k">else</span>
+    {
+        <span class="k">if</span> (enemy.movementComponent &amp;&amp; !enemy.wallDetected)
+        {
+            enemy.SetVelocity(enemy.movementComponent.moveSpeed * DirectionToPlayer(),
+                enemy.Rb.linearVelocity.y);
+            <span class="t">Debug</span>.Log(<span class="s">"Moving in Battle State with: "</span> + DirectionToPlayer());
+        }
+    }
+}</pre>
+</div>
+<div class="flow-panel" id="mv-step-4">
+<h3>Attack</h3>
+<p>Attack waits for the animation event trigger, then returns to Battle. Leaving the state resets the attack cooldown that Battle counts down.</p>
+<div class="flow-file"><span>Enemy_AttackState.cs</span><a class="link" href="https://github.com/Weida758/MetroidvaniaCode/blob/main/Scripts/CharacterScripts/Enemy/States/Enemy_AttackState.cs#L15-L29">Lines 15&ndash;29 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">public</span> <span class="k">override</span> <span class="k">void</span> Update()
+{
+    <span class="k">base</span>.Update();
+    <span class="c">//attackCooldown -= Time.deltaTime;</span>
+    <span class="k">if</span> (triggerCalled)
+    {
+        stateMachine.ChangeState(enemy.battleState);
+    }
+}
+
+<span class="k">public</span> <span class="k">override</span> <span class="k">void</span> Exit()
+{
+    <span class="k">base</span>.Exit();
+    enemy.currentAttackCooldown = enemy.attackCooldown;
+}</pre>
+</div>
+</div>
+      </section>
+
+      <section>
+        <h2>Supporting systems</h2>
+        <ul class="highlight-list">
+          <li><code>IDamageable</code> interface and health components shared by player and enemies</li>
+          <li>Weapon stats in ScriptableObjects, with hitbox gizmos drawn in the editor for tuning</li>
+          <li>Multi-layer parallax background</li>
+          <li>A custom <code>[ReadOnly]</code> inspector attribute and property drawer for showing runtime values while debugging</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <aside class="p-aside">
+      <div class="panel">
+        <ul class="facts">
+          <li><span class="k">Role</span><span class="v">Solo</span></li>
+          <li><span class="k">Engine</span><span class="v">Unity</span></li>
+          <li><span class="k">Language</span><span class="v">C#</span></li>
+          <li><span class="k">Status</span><span class="v">In progress</span></li>
+          <li><span class="k">Player states</span><span class="v">11 classes</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Focus</h3>
+        <ul class="highlight-list">
+          <li>Reusable FSM for player and enemies</li>
+          <li>Platformer feel: coyote time, variable jump, wall movement</li>
+          <li>Readable, component-based code</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="p-next" aria-label="More projects">
+    <a href="samurai-cat.html"><small>&larr; Previous</small><span>Samurai Cat</span></a>
+    <a class="next" href="path-tracer.html"><small>Next project &rarr;</small><span>CPU Path Tracer</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <span>&copy; <span data-year>2026</span> Weida Chen</span>
+    <a href="../index.html">Back to home</a>
+  </div>
+</footer>
+
+</body>
+</html>

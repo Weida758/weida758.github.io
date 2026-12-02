@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Me Out | Weida Chen</title>
+<meta name="description" content="Get Me Out: a solo Unity/C# puzzle card game. 2nd Judge's Choice at UCI ZotJam 2026. State machine, card-driven abilities, LinkedList deck.">
+<meta property="og:title" content="Get Me Out | Weida Chen">
+<meta property="og:image" content="https://weida758.github.io/images/get-me-out-gameplay.png">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f6f5e'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EWC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js" defer></script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">Weida Chen</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#education">Education</a></li>
+      <li><a href="../Weida_Chen_Resume.pdf">Resume</a></li>
+      <li><a class="nav-icon" href="https://github.com/Weida758" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a></li>
+      <li><a class="nav-icon" href="https://www.linkedin.com/in/weida-chen-800457347/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container">
+  <a class="crumb" href="../index.html#projects">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+    All projects
+  </a>
+
+  <header class="p-header">
+    <div class="chips">
+      <span class="chip chip-accent">2nd Judge's Choice</span>
+      <span class="chip chip-accent">4th Audience Choice</span>
+      <span class="chip">UCI ZotJam 2026</span>
+      <span class="chip">Solo</span>
+    </div>
+    <h1>Get Me Out</h1>
+    <p class="p-summary">A puzzle card game about <em>Me</em>, a robot who fell into Hell. Me can only walk forward on its own, so the player builds a deck of instruction cards before the level starts, then plays them one click at a time to steer Me to the exit. I made it solo for UCI's Spring 2026 ZotJam.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://weida345.itch.io/get-me-out">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>
+        Play in browser
+      </a>
+      <a class="btn" href="https://github.com/Weida758/Get-Me-Out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>
+        Source code
+      </a>
+    </div>
+  </header>
+
+  <!-- Swap for a gameplay video when you have one:
+       <video src="../images/get-me-out.webm" autoplay muted loop playsinline></video> -->
+  <div class="p-hero contain">
+    <img class="pixel" src="../images/get-me-out-gameplay.png" alt="Me, the robot, standing in a red hellscape">
+  </div>
+
+  <div class="p-layout">
+    <div class="p-main">
+
+      <section>
+        <h2>The idea</h2>
+        <p>The fun is in planning. Each level gives you a set of cards: turn, jump, dash and gravity flip. You choose which cards go into your deck and in what order. Once the run starts you can't change the plan. You click to fire the next card and hope you sequenced it right.</p>
+        <p>That gave the engineering two clear phases: a <strong>deck-building phase</strong> driven by UI, then an <strong>execution phase</strong> where cards drive a physics-based character.</p>
+      </section>
+
+      <section>
+        <h2>Systems I built</h2>
+        <div class="system-list">
+          <div class="system">
+            <div>
+              <h3>Player finite state machine</h3>
+              <p>A small <code>StateMachine</code> with Idle and Move states built on a shared <code>PlayerBaseState</code>. Unity Input System actions go to the active state, so each state decides how to react, and card-triggered abilities plug into the same flow.</p>
+              <div class="chips"><span class="chip">FSM</span><span class="chip">Unity Input System</span></div>
+            </div>
+          </div>
+          <div class="system">
+            <div>
+              <h3>Card-triggered abilities</h3>
+              <p>Turn, jump, dash and gravity inversion, built on <code>Rigidbody2D</code> velocity, forces and gravity scale. Each card wraps one ability, so new cards are easy to add.</p>
+              <div class="chips"><span class="chip">Rigidbody2D</span><span class="chip">Ability System</span></div>
+            </div>
+          </div>
+          <div class="system">
+            <div>
+              <h3>LinkedList deck with events</h3>
+              <p><code>PlayerDeck</code> stores cards in a <code>LinkedList&lt;Card&gt;</code>. Players can add and remove cards anywhere during selection, and playing a card pops the last one in constant time (last in, first out). Every change raises a <code>DeckChanged</code> event, which the deck UI listens to. The UI never polls the data.</p>
+              <div class="chips"><span class="chip">Data Structures</span><span class="chip">C# Events</span><span class="chip">Observer Pattern</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>How it fits together</h2>
+        <div class="flow" data-flow>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="gmo-step-1"><b>Card picker</b><small>Available cards shown in UI</small><span class="flow-hint">View code</span></button>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="gmo-step-2"><b>PlayerDeck</b><small>LinkedList of cards, raises DeckChanged</small><span class="flow-hint">View code</span></button>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="gmo-step-3"><b>Click &rarr; UseCard()</b><small>Pops the last card and runs it</small><span class="flow-hint">View code</span></button>
+<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+<button type="button" class="flow-step" aria-expanded="false" aria-controls="gmo-step-4"><b>Player ability</b><small>Turn / jump / dash / gravity flip</small><span class="flow-hint">View code</span></button>
+</div>
+<p class="flow-caption">Select a step to see the code behind it.</p>
+<div class="flow-panels">
+<div class="flow-panel" id="gmo-step-1">
+<h3>Card picker</h3>
+<p>Each card in the picker is a UI element that implements <code>IPointerClickHandler</code>. Clicking one spends a limited copy of that card and appends it to the player&rsquo;s deck.</p>
+<div class="flow-file"><span>AvailableCard.cs</span><a class="link" href="https://github.com/Weida758/Get-Me-Out/blob/main/Assets/Scripts/AvailableCard.cs#L21-L63">Lines 21&ndash;63 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">private</span> <span class="k">bool</span> SendCardToDeck()
+{
+    <span class="k">if</span> (cardAmount &gt; 0)
+    {
+        cardAmount--;
+        <span class="t">GameManager</span>.Instance.player.playerDeck.AddCardToDeck(card);
+        numberText.text = cardAmount.ToString();
+        <span class="k">return</span> <span class="k">true</span>;
+    }
+
+    <span class="k">return</span> <span class="k">false</span>;
+}
+
+<span class="c">// ...</span>
+
+<span class="k">public</span> <span class="k">void</span> OnPointerClick(<span class="t">PointerEventData</span> eventData)
+{
+    <span class="k">if</span> (SendCardToDeck())
+    {
+        <span class="t">Debug</span>.Log(<span class="s">"Sent Card: "</span> + card.cardName + <span class="s">" to Deck"</span>);
+    }
+}</pre>
+</div>
+<div class="flow-panel" id="gmo-step-2">
+<h3>PlayerDeck</h3>
+<p>The deck UI subscribes to <code>DeckChanged</code> and rebuilds its card list whenever the deck is added to, removed from, or played. The deck itself never references the UI.</p>
+<div class="flow-file"><span>PlayerDeckUI.cs</span><a class="link" href="https://github.com/Weida758/Get-Me-Out/blob/main/Assets/Scripts/PlayerDeckUI.cs#L14-L37">Lines 14&ndash;37 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">private</span> <span class="k">void</span> Start()
+{
+    <span class="t">GameManager</span>.Instance.player.playerDeck.DeckChanged += RefreshDeckUI;
+}
+
+<span class="k">private</span> <span class="k">void</span> OnDisable()
+{
+    <span class="t">GameManager</span>.Instance.player.playerDeck.DeckChanged -= RefreshDeckUI;
+}
+<span class="k">private</span> <span class="k">void</span> RefreshDeckUI()
+{
+
+    <span class="k">foreach</span> (<span class="t">Transform</span> card <span class="k">in</span> cardContainer)
+    {
+        Destroy(card.gameObject);
+    }
+
+    <span class="k">foreach</span> (<span class="t">Card</span> card <span class="k">in</span> <span class="t">GameManager</span>.Instance.player.playerDeck.cards)
+    {
+        <span class="t">GameObject</span> cardPrefab = Instantiate(playerDeckCardUIPrefab, cardContainer);
+        <span class="t">PlayerDeckCardUI</span> cardUI = cardPrefab.GetComponent&lt;<span class="t">PlayerDeckCardUI</span>&gt;();
+        cardUI.SetUp(card, FindAvailableCardFor(card));
+    }
+}</pre>
+</div>
+<div class="flow-panel" id="gmo-step-3">
+<h3>Click &rarr; UseCard()</h3>
+<p>While moving, the move state drives Me forward at a constant speed and listens for the Input System click action. Once the round has started, each click plays the top card of the deck.</p>
+<div class="flow-file"><span>Player_MoveState.cs</span><a class="link" href="https://github.com/Weida758/Get-Me-Out/blob/main/Assets/Scripts/Player_MoveState.cs#L11-L27">Lines 11&ndash;27 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">public</span> <span class="k">override</span> <span class="k">void</span> Update()
+{
+    <span class="k">base</span>.Update();
+
+    player.rb.linearVelocity = <span class="k">new</span> <span class="t">Vector2</span>( player.speed, player.rb.linearVelocity.y);
+
+<span class="c">// ...</span>
+
+    <span class="k">if</span> (player.clickAction.WasPressedThisFrame() &amp;&amp; <span class="t">GameManager</span>.Instance.gameStarted)
+    {
+        <span class="t">Debug</span>.Log(<span class="s">"Using Card"</span>);
+        player.playerDeck.UseCard();
+    }
+}</pre>
+</div>
+<div class="flow-panel" id="gmo-step-4">
+<h3>Player ability</h3>
+<p><code>Card.UseCard()</code> maps the card type to an ability on the player. Each ability is a small, direct change to the <code>Rigidbody2D</code>: flipping horizontal speed, adding a force, or inverting the gravity scale.</p>
+<div class="flow-file"><span>Card.cs</span><a class="link" href="https://github.com/Weida758/Get-Me-Out/blob/main/Assets/Scripts/Card.cs#L35-L52">Lines 35&ndash;52 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">public</span> <span class="k">void</span> UseCard()
+{
+    <span class="k">switch</span> (cardType)
+    {
+        <span class="k">case</span> <span class="t">CardType</span>.Turn:
+            <span class="t">GameManager</span>.Instance.player.Turn();
+            <span class="k">break</span>;
+        <span class="k">case</span> <span class="t">CardType</span>.Jump:
+            <span class="t">GameManager</span>.Instance.player.Jump();
+            <span class="k">break</span>;
+        <span class="k">case</span> <span class="t">CardType</span>.Dash:
+            <span class="t">GameManager</span>.Instance.player.Dash();
+            <span class="k">break</span>;
+        <span class="k">case</span> <span class="t">CardType</span>.InvertGravity:
+            <span class="t">GameManager</span>.Instance.player.InvertGravity();
+            <span class="k">break</span>;
+    }
+}</pre>
+<div class="flow-file"><span>Player.cs</span><a class="link" href="https://github.com/Weida758/Get-Me-Out/blob/main/Assets/Scripts/Player.cs#L108-L126">Lines 108&ndash;126 on GitHub &rarr;</a></div>
+<pre class="code"><span class="k">public</span> <span class="k">void</span> Turn()
+{
+    speed *= -1;
+}
+
+<span class="k">public</span> <span class="k">void</span> Dash()
+{
+    rb.AddForce(<span class="k">new</span> <span class="t">Vector2</span>(dashForce, 0f));
+}
+
+<span class="k">public</span> <span class="k">void</span> InvertGravity()
+{
+    rb.gravityScale *= -1;
+}
+
+<span class="k">public</span> <span class="k">void</span> Jump()
+{
+    rb.AddForce(<span class="k">new</span> <span class="t">Vector2</span>(0f, jumpForce));
+}</pre>
+</div>
+</div>
+      </section>
+
+      <section>
+        <h2>Code excerpt</h2>
+        <p>The core of the deck. It's tiny on purpose: data and events only, with no knowledge of the UI.</p>
+<pre class="code"><span class="k">public class</span> <span class="t">PlayerDeck</span>
+{
+    <span class="k">public</span> <span class="t">LinkedList</span>&lt;<span class="t">Card</span>&gt; cards { <span class="k">get</span>; <span class="k">private set</span>; } = <span class="k">new</span> <span class="t">LinkedList</span>&lt;<span class="t">Card</span>&gt;();
+    <span class="k">public event</span> <span class="t">Action</span> DeckChanged;
+
+    <span class="k">public void</span> <span class="f">AddCardToDeck</span>(<span class="t">Card</span> card)
+    {
+        cards.<span class="f">AddLast</span>(card);
+        DeckChanged?.<span class="f">Invoke</span>();
+    }
+
+    <span class="k">public void</span> <span class="f">UseCard</span>()
+    {
+        <span class="k">if</span> (cards.Count &gt; <span class="f">0</span>)
+        {
+            <span class="t">Card</span> card = cards.Last.Value;
+            card.<span class="f">UseCard</span>();
+            cards.<span class="f">RemoveLast</span>();        <span class="c">// LIFO: O(1) pop from the tail</span>
+            DeckChanged?.<span class="f">Invoke</span>();
+        }
+    }
+}</pre>
+      </section>
+
+      <section>
+        <h2>Credits</h2>
+        <p>Design and programming by me. Art, music and sound effects come from third-party asset packs, credited on the <a href="https://weida345.itch.io/get-me-out" class="link">itch.io page</a>.</p>
+      </section>
+
+    </div>
+
+    <aside class="p-aside">
+      <div class="panel">
+        <ul class="facts">
+          <li><span class="k">Role</span><span class="v">Solo developer</span></li>
+          <li><span class="k">Engine</span><span class="v">Unity</span></li>
+          <li><span class="k">Language</span><span class="v">C#</span></li>
+          <li><span class="k">Event</span><span class="v">ZotJam, Spring 2026</span></li>
+          <li><span class="k">Genre</span><span class="v">Puzzle / Card</span></li>
+          <li><span class="k">Platform</span><span class="v">Web (HTML5)</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Highlights</h3>
+        <ul class="highlight-list">
+          <li>2nd Judge's Choice and 4th Audience Choice</li>
+          <li>Event-driven deck and UI</li>
+          <li>Four physics-based abilities driven by cards</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="p-next" aria-label="More projects">
+    <a class="next" href="knightmare-survival.html"><small>Next project &rarr;</small><span>Knight-mare Survival</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <span>&copy; <span data-year>2026</span> Weida Chen</span>
+    <a href="../index.html">Back to home</a>
+  </div>
+</footer>
+
+</body>
+</html>

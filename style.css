@@ -4,17 +4,17 @@
    ========================================================== */
 
 :root {
-  --bg: #faf8f4;
+  --bg: #f4f6f2;
   --surface: #ffffff;
-  --surface-2: #f3f0ea;
-  --border: #e7e2d9;
-  --border-strong: #d6cfc3;
-  --text: #1f1d1a;
-  --text-2: #57524b;
-  --text-3: #736d63;
-  --accent: #2f6f5e;
-  --accent-hover: #25594b;
-  --media-bg: #ece8e0;
+  --surface-2: #eaeee6;
+  --border: #dde3d7;
+  --border-strong: #c9d1c1;
+  --text: #1c221b;
+  --text-2: #4d574a;
+  --text-3: #6a7466;
+  --accent: #4f7a3a;
+  --accent-hover: #3f6330;
+  --media-bg: #e6ebe2;
 
   --sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
@@ -142,7 +142,7 @@ strong { font-weight: 600; color: var(--text); }
   white-space: nowrap;
 }
 
-.chip-accent { color: var(--accent); border-color: rgba(47, 111, 94, 0.35); background: rgba(47, 111, 94, 0.06); }
+.chip-accent { color: var(--accent); border-color: rgba(79, 122, 58, 0.35); background: rgba(79, 122, 58, 0.06); }
 
 /* ── HERO ────────────────────────────────────────────── */
 .hero { padding: clamp(3.5rem, 9vw, 6rem) 0 clamp(2.5rem, 6vw, 4rem); }
@@ -604,7 +604,7 @@ pre.code {
 
 pre.code .c { color: #8a847a; font-style: italic; }
 pre.code .k { color: #9a3b2e; }
-pre.code .t { color: #2f6f5e; }
+pre.code .t { color: #4f7a3a; }
 pre.code .f { color: #2b2925; }
 pre.code .s { color: #8a5a1f; }
 

@@ -16,7 +16,7 @@
   --accent-hover: #25594b;
   --media-bg: #ece8e0;
 
-  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 
   --max: 1040px;
@@ -124,8 +124,6 @@ strong { font-weight: 600; color: var(--text); }
 
 .btn:hover { border-color: var(--text-3); background: var(--surface-2); }
 
-.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
 .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 

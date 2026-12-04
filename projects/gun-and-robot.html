@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gun and Robot | Weida Chen</title>
+<meta name="description" content="Programming lead on Gun and Robot, an Unreal Engine 5 movement FPS. Built first-person traversal, weapon recoil, and hit-driven blood effects.">
+<meta property="og:title" content="Gun and Robot | Weida Chen">
+<meta property="og:description" content="First-person movement, spring-driven weapon recoil, and combat effects in Unreal Engine 5.">
+<meta property="og:image" content="https://weida758.github.io/GunAndRobot.png">
+<meta name="theme-color" content="#f4f6f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234f7a3a'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EWC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js" defer></script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="brand">Weida Chen</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#education">Education</a></li>
+      <li><a href="../Weida_Chen_Resume.pdf">Resume</a></li>
+      <li><a class="nav-icon" href="https://github.com/Weida758" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a></li>
+      <li><a class="nav-icon" href="https://www.linkedin.com/in/weida-chen-800457347/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container">
+  <a class="crumb" href="../index.html#projects">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+    All projects
+  </a>
+
+  <header class="p-header">
+    <div class="chips">
+      <span class="chip chip-accent">Programming Lead</span>
+      <span class="chip">Unreal Engine 5</span>
+      <span class="chip">C++</span>
+    </div>
+    <h1>Gun and Robot</h1>
+    <p class="p-summary">A first-person shooter where you dash, slide, wall jump, and grapple to survive waves of enemies. I led programming on a five-person team and built the player movement, first-person weapon recoil, and blood effects.</p>
+    <div class="hero-actions">
+      <a class="btn" href="https://weida345.itch.io/gunandrobot">Download on itch</a>
+    </div>
+  </header>
+
+  <div class="p-hero contain">
+    <img src="../GunAndRobot.png" alt="Gun and Robot cover art showing the player facing a laser robot" width="1347" height="962">
+  </div>
+
+  <div class="p-layout">
+    <div class="p-main">
+
+      <section>
+        <h2>How I built it</h2>
+        <div class="system-list">
+          <div class="system">
+            <h3>Player movement</h3>
+            <p>I built the movement around chaining abilities. A jump timed during a dash carries the dash&rsquo;s horizontal speed into the air. If the dash ends without that jump, I cap horizontal speed at the current movement limit. Releasing the grappling hook early keeps a tunable share of the pull velocity, so players can launch off an anchor and carry that speed into their next move.</p>
+            <p>Slides use the portion of gravity that points along the floor to build speed downhill. Steering turns the existing velocity gradually, and braking ramps up on flat ground. The custom Character Movement Component catches a fast fall when the player starts a wall slide, then lets their descent build back up to a cap. A short input buffer lets players chain a ground slam into a higher jump even if they press jump just before landing.</p>
+          </div>
+          <div class="system">
+            <h3>First-person weapon recoil</h3>
+            <p>I exposed kick strength, the accumulation limit, muzzle pitch, and recovery stiffness per weapon so rapid fire could build up recoil without pushing the arms too far back. A damped spring settles the kick between shots, and firing a different weapon starts with a clean recoil state.</p>
+            <p>I convert the camera-relative kick into the first-person mesh&rsquo;s coordinate space before sending it through the Animation Blueprint. The Control Rig uses two-bone inverse kinematics to move the hands, and the weapon follows the right-hand grip socket.</p>
+          </div>
+          <div class="system">
+            <h3>Blood effects</h3>
+            <p>I layered immediate Niagara spray, wall splatter, and persistent wounds. The shot direction drives a second trace behind the enemy to find a surface for splatter. Wound placement runs before damage can disable collision, and a per-shot set keeps multiple pellets from spawning duplicate wound-and-drip sequences on the same enemy.</p>
+            <p>Each drop starts at the wound&rsquo;s position in the enemy&rsquo;s current pose, carries some of the enemy&rsquo;s velocity, and falls under gravity. I capped the number of attached wounds per enemy and staggered drop spawns so the effect reads as a drip.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>C++ breakdown</h2>
+        <div class="flow" data-flow style="gap: 0.5rem">
+          <button type="button" class="flow-step" aria-expanded="false" aria-controls="gar-movement"><b>Movement</b><small>Carry speed through dash and grapple exits</small><span class="flow-hint">View code</span></button>
+          <button type="button" class="flow-step" aria-expanded="false" aria-controls="gar-recoil"><b>Recoil</b><small>Drive the first-person arms</small><span class="flow-hint">View code</span></button>
+          <button type="button" class="flow-step" aria-expanded="false" aria-controls="gar-impact"><b>Blood effects</b><small>Find wounds and spawn timed drops</small><span class="flow-hint">View code</span></button>
+        </div>
+        <div class="flow-panels">
+          <div class="flow-panel" id="gar-movement">
+            <h3>Dash and grapple momentum</h3>
+            <p>The dash exit restores friction and braking, including the case where a slide is still active. The grapple measures actual travel after collision, then a manual release carries a capped portion of that velocity into falling. Reaching the anchor or hitting a blocker ends the pull without that carryover.</p>
+            <div class="flow-file">TeamPPlayer.cpp &middot; EndDash</div>
+            <pre class="code"><code><span class="k">void</span> <span class="t">ATeamPPlayer</span>::EndDash()
+{
+    <span class="k">if</span> (!bIsDashing) <span class="k">return</span>;
+    GetWorldTimerManager().ClearTimer(DashTimerHandle);
+
+    <span class="t">UCharacterMovementComponent</span>* Movement = GetCharacterMovement();
+
+    Movement-&gt;GroundFriction = bIsSliding ? 0.0f : SavedGroundFriction;
+    Movement-&gt;FallingLateralFriction = SavedFallingLateralFriction;
+    Movement-&gt;BrakingFrictionFactor = bIsSliding ? 0.0f : SavedBrakingFrictionFactor;
+    Movement-&gt;BrakingDecelerationWalking = bIsSliding ? 0.0f : SavedBrakingDecelerationWalking;
+    Movement-&gt;BrakingDecelerationFalling = SavedBrakingDecelerationFalling;
+
+    bIsDashing = <span class="k">false</span>;
+    OnDashEnded();
+    <span class="k">const</span> <span class="k">bool</span> bKeepMomentum = bJumpedDuringDash &amp;&amp; Movement-&gt;IsFalling();
+    <span class="k">if</span> (!bKeepMomentum)
+    {
+        <span class="k">const</span> <span class="t">FVector</span> HorizontalVelocity(Movement-&gt;Velocity.X, Movement-&gt;Velocity.Y, 0.f);
+
+        <span class="k">const</span> <span class="t">FVector</span> CappedVelocity = HorizontalVelocity.GetClampedToMaxSize(Movement-&gt;GetMaxSpeed());
+
+        Movement-&gt;Velocity.X = CappedVelocity.X;
+        Movement-&gt;Velocity.Y = CappedVelocity.Y;
+    }
+    bJumpedDuringDash = <span class="k">false</span>;
+}</code></pre>
+            <div class="flow-file">TeamPPlayer.cpp &middot; UpdatePlayerHook and StopHook</div>
+            <pre class="code"><code><span class="c">// After moving the character through the world.</span>
+Movement-&gt;Velocity = (GetActorLocation() - PreviousLocation) / DeltaTime;
+Movement-&gt;UpdateComponentVelocity();
+
+<span class="c">// On grapple exit.</span>
+<span class="t">FVector</span> ReleaseVelocity = <span class="t">FVector</span>::ZeroVector;
+
+<span class="k">if</span> (bPreserveMomentum)
+{
+    <span class="k">const</span> <span class="k">float</span> RetainedFraction = <span class="t">FMath</span>::Clamp(HookReleaseMomentumFriction, 0.0f, 1.0f);
+
+    ReleaseVelocity = Movement-&gt;Velocity * RetainedFraction;
+
+    ReleaseVelocity = ReleaseVelocity.GetClampedToMaxSize(<span class="t">FMath</span>::Max(MaxHookReleaseSpeed, 0.0f));
+
+}
+
+Movement-&gt;StopMovementImmediately();
+Movement-&gt;SetMovementMode(MOVE_Falling);
+
+<span class="c">// Apply the retained velocity after clearing the old movement.</span>
+Movement-&gt;Velocity = ReleaseVelocity;
+Movement-&gt;UpdateComponentVelocity();</code></pre>
+          </div>
+          <div class="flow-panel" id="gar-recoil">
+            <h3>Per-weapon recoil and the first-person rig</h3>
+            <p>The first excerpt shows how recoil resets when a different weapon fires, then accumulates up to that weapon&rsquo;s limit. The second turns the current kick into muzzle pitch around the camera&rsquo;s right axis and converts it into mesh space for the rig. This keeps muzzle rise aligned with the player&rsquo;s view.</p>
+            <div class="flow-file">TeamPPlayer.cpp &middot; AddWeaponRecoil</div>
+            <pre class="code"><code><span class="c">// Prevent a different weapon from inheriting the previous gun's kick.</span>
+<span class="k">if</span> (LastRecoilWeapon.Get() != SourceWeapon)
+{
+    WeaponRecoilOffset = <span class="t">FVector</span>::ZeroVector;
+    WeaponRecoilSpringState.Reset();
+    LastRecoilWeapon = SourceWeapon;
+}
+
+<span class="c">// Keep this weapon's settings active while its recoil recovers.</span>
+ActiveWeaponPitchPerUnit = <span class="t">FMath</span>::Max(PitchPerUnit, 0.0f);
+ActiveWeaponRecoilStiffness = <span class="t">FMath</span>::Max(RecoveryStiffness, 1.0f);
+
+<span class="k">const</span> <span class="k">float</span> SafeKick = <span class="t">FMath</span>::Max(KickPerShot, 0.0f);
+<span class="k">const</span> <span class="k">float</span> SafeMaxKick = <span class="t">FMath</span>::Max(MaxKick, 0.0f);
+
+<span class="c">// Add this shot's kick, capped at the firing weapon's accumulation limit.</span>
+WeaponRecoilOffset = <span class="t">FVector</span>(
+    <span class="t">FMath</span>::Max(WeaponRecoilOffset.X - SafeKick, -SafeMaxKick),
+    0.0f,
+    0.0f
+);
+
+<span class="c">// Clear the previous recovery velocity when a new shot kicks.</span>
+WeaponRecoilSpringState.Reset();</code></pre>
+            <div class="flow-file">TeamPPlayer.cpp &middot; GetWeaponRecoilRotationForMesh</div>
+            <pre class="code"><code><span class="c">// Convert the current backward kick into upward muzzle rotation.</span>
+<span class="k">const</span> <span class="k">float</span> PitchDegrees = <span class="t">FMath</span>::Max(0.0f, -WeaponRecoilOffset.X) * ActiveWeaponPitchPerUnit;
+
+<span class="c">// Rotate around the view's right axis so muzzle rise follows the view.</span>
+<span class="k">const</span> <span class="t">FVector</span> WorldRight = GetControlRotation().RotateVector(<span class="t">FVector</span>::RightVector);
+
+<span class="k">const</span> <span class="t">FQuat</span> WorldKick(WorldRight, <span class="t">FMath</span>::DegreesToRadians(-PitchDegrees));
+<span class="k">const</span> <span class="t">FQuat</span> ViewRotation = GetControlRotation().Quaternion();
+<span class="k">const</span> <span class="t">FQuat</span> WorldChargeShake = ChargeShakeWeapon.IsValid()
+    ? ViewRotation * WeaponChargeShakeRotation.Quaternion() * ViewRotation.Inverse()
+    : <span class="t">FQuat</span>::Identity;
+
+<span class="c">// Convert the rotation into the player mesh's coordinate space.</span>
+<span class="k">const</span> <span class="t">FQuat</span> MeshRotation = RecoilMesh-&gt;GetComponentQuat();
+
+<span class="k">return</span> (MeshRotation.Inverse() * WorldChargeShake * WorldKick * MeshRotation).GetNormalized();</code></pre>
+          </div>
+          <div class="flow-panel" id="gar-impact">
+            <h3>From a hit collider to an animated wound</h3>
+            <p>A weapon hit can land on a collision shape separate from the enemy&rsquo;s mesh. I trace the mesh to find the wound and use the closest bone if the trace gives me no bone. The drop callback uses the current pose when the mesh still exists and the original hit location as a fallback. The timer loop spreads the drops across the effect&rsquo;s duration.</p>
+            <div class="flow-file">TeamPHitscanWeapon.cpp &middot; Resolve wound location</div>
+            <pre class="code"><code><span class="c">// Trace the mesh to find the wound's position and bone when the shot hits a separate collider.</span>
+<span class="t">FVector</span> WoundPoint = EnemyHit.ImpactPoint;
+<span class="t">FVector</span> WoundNormal = EnemyHit.ImpactNormal.GetSafeNormal(<span class="t">UE_SMALL_NUMBER</span>, -ShotDirection);
+<span class="t">FName</span> Bone = EnemyHit.GetComponent() == Mesh ? EnemyHit.BoneName : NAME_None;
+<span class="t">FHitResult</span> MeshHit;
+<span class="t">FCollisionQueryParams</span> MeshQuery(SCENE_QUERY_STAT(BloodWoundTrace), <span class="k">false</span>);
+<span class="k">if</span> (Mesh-&gt;LineTraceComponent(MeshHit, EnemyHit.TraceStart,
+    EnemyHit.ImpactPoint + ShotDirection * 200.0f, MeshQuery))
+{
+    WoundPoint = MeshHit.ImpactPoint;
+    WoundNormal = MeshHit.ImpactNormal.GetSafeNormal(<span class="t">UE_SMALL_NUMBER</span>, WoundNormal);
+    Bone = MeshHit.BoneName;
+}
+<span class="k">if</span> (Bone.IsNone()) Bone = Mesh-&gt;FindClosestBone(WoundPoint);</code></pre>
+            <div class="flow-file">TeamPHitscanWeapon.cpp &middot; SpawnEnemyBloodEffects</div>
+            <pre class="code"><code><span class="k">const</span> <span class="t">FTransform</span> WoundTransform = Mesh-&gt;GetSocketTransform(Bone, RTS_World);
+<span class="k">const</span> <span class="t">FVector</span> LocalPoint = WoundTransform.InverseTransformPosition(WoundPoint);
+<span class="k">const</span> <span class="t">FVector</span> LocalNormal = WoundTransform.InverseTransformVectorNoScale(WoundNormal);
+
+<span class="c">// ... inside the drop callback ...</span>
+<span class="t">UWorld</span>* World = WeakWorld.Get();
+<span class="k">if</span> (!World) <span class="k">return</span>;
+<span class="t">FVector</span> Point = WoundPoint;
+<span class="t">FVector</span> Normal = WoundNormal;
+<span class="t">FVector</span> InheritedVelocity = <span class="t">FVector</span>::ZeroVector;
+<span class="k">if</span> (<span class="t">USkeletalMeshComponent</span>* WoundMesh = WeakMesh.Get())
+{
+    <span class="k">const</span> <span class="t">FTransform</span> CurrentTransform = WoundMesh-&gt;GetSocketTransform(Bone, RTS_World);
+    Point = CurrentTransform.TransformPosition(LocalPoint);
+    Normal = CurrentTransform.TransformVectorNoScale(LocalNormal).GetSafeNormal();
+    InheritedVelocity = WoundMesh-&gt;GetComponentVelocity() * 0.25f;
+}
+
+<span class="c">// ... spread the drop callbacks over time ...</span>
+<span class="k">const</span> <span class="k">int32</span> DropCount = <span class="t">FMath</span>::Clamp(BloodDropsPerHit, 0, 12);
+for (<span class="k">int32</span> Index = 0; Index &lt; DropCount; ++Index)
+{
+    <span class="k">const</span> <span class="t">TWeakObjectPtr</span>&lt;<span class="t">UMaterialInterface</span>&gt; DecalMaterial(
+        PickBloodStainMaterial());
+    <span class="k">auto</span> SpawnThisDrop = [SpawnDrop, DecalMaterial]() { SpawnDrop(DecalMaterial); };
+    <span class="k">const</span> <span class="k">float</span> Delay = <span class="t">FMath</span>::Max(BloodDripDuration, 0.0f) * Index / <span class="t">FMath</span>::Max(DropCount - 1, 1);
+    <span class="k">if</span> (Delay &lt;= 0.0f) SpawnThisDrop();
+    <span class="k">else</span>
+    {
+        <span class="t">FTimerHandle</span> Handle;
+        GetWorldTimerManager().SetTimer(
+            Handle,
+            <span class="t">FTimerDelegate</span>::CreateWeakLambda(GetWorld(), SpawnThisDrop),
+            Delay,
+            <span class="k">false</span>
+        );
+    }
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="p-aside">
+      <div class="panel">
+        <ul class="facts">
+          <li><span class="k">Role</span><span class="v">Programming Lead</span></li>
+          <li><span class="k">Team</span><span class="v">5 people</span></li>
+          <li><span class="k">Engine</span><span class="v">Unreal Engine 5</span></li>
+          <li><span class="k">Tools</span><span class="v">C++, Blueprints, Perforce</span></li>
+          <li><span class="k">Dates</span><span class="v">October 2026 &ndash; December 2026</span></li>
+          <li><span class="k">Platforms</span><span class="v">Windows, Linux</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Team</h3>
+        <p>I worked with two other programmers, one 3D artist, and one 2D artist.</p>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="p-next" aria-label="More projects">
+    <a href="get-me-out.html"><small>&larr; Previous</small><span>Get Me Out</span></a>
+    <a class="next" href="knightmare-survival.html"><small>Next project &rarr;</small><span>Knight-mare Survival</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <span>&copy; <span data-year>2026</span> Weida Chen</span>
+    <a href="../index.html">Back to home</a>
+  </div>
+</footer>
+
+</body>
+</html>
